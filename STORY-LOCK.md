@@ -291,6 +291,49 @@ Locked 6 Dec 2026 ~10:20 WIB. 37 stories total: 3 heroes + 10 small panels + 24 
 # cut, St. Louis "warehouse" cut, Holiday pardon "public" cut, Beirut
 # "attack" cut); all 22 left-outs + all 7 NOT YET items still present.
 # Panel 6 itself unchanged. Sources unchanged: Reuters · The Conclave.
+#
+# ALSO UNIFORM THICKNESS + 3 JUDGMENT CALLS (6 Dec 2026 ~19:15 WIB,
+# Rendi: "Iya lah perbaiki semuanya" + "Sama yang 3 poin tadi juga
+# perbaiki" — FIX ONLY, no submit):
+# - ALSO was rendering in 4 sizes (shrink-to-fit loop 12→9: 3 rows at 12,
+#   8 at 11, 8 at 10, 3 at 9; cap height #16 USA 10px vs #34 ENGLAND 5px).
+#   FIX: size fixed at 10 for all 22 rows; shrink loop removed. Three
+#   longest rows shortened (words only dropped, facts/numbers/sources/
+#   grades untouched, bold location intact; widths measured with
+#   text_width vs the 309-unit column limit):
+#   #19 "Gales topple lighthouse in KwaZulu-Natal" → "Gales fell
+#   lighthouse, KwaZulu-Natal" (316.4 → 294.2, margin +14.8).
+#   #20 "Schick hat-trick lifts Leverkusen past Gladbach 3–1" →
+#   "Schick treble, Leverkusen 3–1 Gladbach" (354.6 → 307.4, margin
+#   +1.6). NOTE: the suggested "Schick hat-trick, Leverkusen 3–1
+#   Gladbach" measures 317.9 — still 8.9 over — so "treble" (three
+#   goals, standard football word) was used instead.
+#   #34 "Man Utd beat Coventry 3–1; Pochettino's first win" → "Man Utd
+#   3–1 Coventry; Pochettino first win" (333.2 → 304.0, margin +5.0).
+#   All other 19 rows already fit at 10 (worst #15 301.9). #22/#23
+#   UNTOUCHED (Rendi: "Bukan" — explicitly not what he meant).
+# - (a) WALTZ #16 — DONE via DATE CHECK: ON THIS PAGE now reads
+#   "Nigeria toll reported Sat, attacks Thu–Fri · Waltz named Fri
+#   night US, Sat UTC" — still 1 line, DATE CHECK stays exactly 6
+#   lines (3+2+1), box does not overflow. Evidence: announced Fri
+#   night US = early Sat UTC (TheWrap 2026-12-05T04:28:26Z; NPR
+#   5 Dec 00:33 EST = 05:33 UTC). ALSO #16 itself UNCHANGED: the
+#   lock's ", from 1 Jan" wording measures 309.6 at size 10 — 0.6
+#   over the limit — and the 1 Jan start is already in NOT YET.
+# - (b) BOLIVIA "day six" — NO CHANGE, panel already explicit: badge
+#   "DAY SIX" + headline "Diesel strike hits day six nationwide" +
+#   fact "Strike began 30 Nov". 30 Nov 2026 was a Monday, so 5 Dec
+#   is day 6 by direct count from the panel itself. A DATE CHECK
+#   note would only duplicate it.
+# - (c) TIMELINE 00:29 "Houthi missile downed" — NO CHANGE. Two web
+#   searches found no verified Reuters/AP clock time for the
+#   interception: Reuters only says "early Saturday" (wire filed
+#   02:20 UTC 5 Dec — a report time, not the event time). The only
+#   other clock number, 06:08 UTC, is Global Incident Tracker's
+#   auto-harvester ("Not independently confirmed") and conflicts
+#   with the first verified reporting cluster (An-Nahar 00:15,
+#   Express Tribune 00:22, zougla 00:30 UTC). 00:29 stands on rank-1
+#   + rank-5 consensus + Reuters "early on Saturday" + that cluster.
 Grade fix 6 Dec 2026 ~11:00 WIB: ALSO grades re-audited, 2nd source per
 CONFIRMED item (see ALSO section) — CONFIRMED 20 · REPORTED 2 · OFFICIAL 2.
 Layout follows the News 4 FINAL winners (tarekujjaman 82.35%, yana-asbes 82.02%,

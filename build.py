@@ -1449,8 +1449,8 @@ ALSO = [
     (16, "CONFIRMED", "USA — Trump names Waltz press secretary (Reuters)"),
     (17, "OFFICIAL", "INDIA — SpiceJet halts scheduled flights (SpiceJet)"),
     (18, "CONFIRMED", "INDONESIA — Army flies 3 Hercules to airlift Wamena (Antara)"),
-    (19, "REPORTED", "SOUTH AFRICA — Gales topple lighthouse in KwaZulu-Natal (IOL)"),
-    (20, "CONFIRMED", "GERMANY — Schick hat-trick lifts Leverkusen past Gladbach 3–1 (Reuters)"),
+    (19, "REPORTED", "SOUTH AFRICA — Gales fell lighthouse, KwaZulu-Natal (IOL)"),
+    (20, "CONFIRMED", "GERMANY — Schick treble, Leverkusen 3–1 Gladbach (Reuters)"),
     (21, "CONFIRMED", "WORLD — MI6 warns of catastrophic AI risks (Guardian)"),
     (22, "OFFICIAL", "DR CONGO — West: rebels must halt push on Uvira (US State)"),
     (23, "CONFIRMED", "NEW ZEALAND — Recounts keep Labour seats (Reuters)"),
@@ -1464,7 +1464,7 @@ ALSO = [
     (31, "CONFIRMED", "GREECE — Tax portal goes offline after cyberattack (BBC)"),
     (32, "CONFIRMED", "ITALY — Meloni pledges €2.5B energy-bill relief (Bloomberg)"),
     (33, "CONFIRMED", "EUROPE — EU, NATO, Kyiv urge Russia to talk (Reuters)"),
-    (34, "CONFIRMED", "ENGLAND — Man Utd beat Coventry 3–1; Pochettino's first win (IANS)"),
+    (34, "CONFIRMED", "ENGLAND — Man Utd 3–1 Coventry; Pochettino first win (IANS)"),
     (35, "CONFIRMED", "SCIENCE — MH370 search to resume, 12 years on (Bernama)"),
 ]
 
@@ -1518,13 +1518,14 @@ def build_map_and_also(draw):
             rest = " — " + rest
         else:
             loc, rest = text, ""
-        size = 12
-        while size >= 10:
-            fb, fr = sans_b(size), sans(size)
-            head = "%d. %s" % (number, loc)
-            if text_width(fb, head) + text_width(fr, rest) <= col_w - 18:
-                break
-            size -= 1
+        # Uniform ALSO thickness (fix 6 Dec ~19:15 WIB, Rendi: "perbaiki
+        # semuanya"): EVERY row is size 10 — no shrink-to-fit. The old
+        # loop started at 12 and shrank to 9, so the 22 rows rendered in
+        # 4 different sizes (cap height 10px vs 5px). The three longest
+        # rows (#19/#20/#34) were shortened in the ALSO list above so
+        # all 22 fit at 10 against the 309-unit column limit (measured
+        # with text_width, not guessed).
+        size = 10
         fb, fr = sans_b(size), sans(size)
         head = "%d. %s" % (number, loc)
         draw.text((cx + 16, ry), head, font=fb, fill=BODY)
@@ -1556,7 +1557,8 @@ def build_date_check(draw):
         "Lagarde WEF chair starts ~Mar 2027 · Fed meets 9 Dec · Abu Dhabi "
         "GP race is Sunday (Hadjar pole is Saturday qualifying) · Gambia "
         "results due Sunday · MH370 search resumes Sunday")
-    on_page = "Nigeria toll reported Sat, attacks Thu–Fri"
+    on_page = ("Nigeria toll reported Sat, attacks Thu–Fri · Waltz named "
+               "Fri night US, Sat UTC")
     used = draw_labeled_lines(draw, MARGIN + 6, y0 + 16, "PREVIOUS DAYS: ",
                               prev_days, face, CONTENT_W - 12, 11, CRIMSON,
                               BODY)
