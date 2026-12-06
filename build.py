@@ -1088,7 +1088,10 @@ def build_map_and_also(draw):
             face = sans_b(11)
         if text_width(face, line) > col_w - 18:
             face = sans_b(10)
-        draw.text((cx + 16, ry), line, font=face, fill=GRADE_FILL[grade])
+        # ALSO text in dark BODY (rank 1 winner style: only the grade square
+        # is coloured; dark text reads better at judge size). Grade square
+        # above (grade_square) stays in GRADE_FILL.
+        draw.text((cx + 16, ry), line, font=face, fill=BODY)
 
 
 # --- DATE CHECK + footer -------------------------------------------------------
