@@ -1540,15 +1540,15 @@ def build_date_check(draw):
               font=sans_b(9), fill=CRIMSON)
     face = sans(9)
     prev_days = (
-        "F-16 down (4 Dec) · Fujian fire broke out Fri night (4 Dec) · "
+        "F-16 down (4 Dec) · Fujian fire Fri night (4 Dec) · "
         "Sarov blast Thu (3 Dec) · Bolton sentenced (4 Dec) · US payrolls "
         "−6,000 (4 Dec) · WHO meningitis warning (4 Dec) · Holiday pardon "
-        "public (4 Dec) · Havana leaflets (4 Dec) · Ethiopia overhaul "
+        "(4 Dec) · Havana leaflets (4 Dec) · Ethiopia overhaul "
         "(3 Dec) · Kyiv mall strike (3 Dec) · Nauru HIV tests (1 Dec) · "
         "India 850-seat bill (6 Dec) · Sydney heat peaked Fri (4 Dec) · "
-        "TSMC 5th fab breaks ground (4 Dec) · Qwen4 released (4 Dec) · "
-        "Shiveluch eruption began (4 Dec) · St. Louis warehouse fire "
-        "(4 Dec) · Beirut grenade attack (3–4 Dec) · Nvidia 10-Q miss "
+        "TSMC 5th fab (4 Dec) · Qwen4 released (4 Dec) · "
+        "Shiveluch eruption (4 Dec) · St. Louis fire "
+        "(4 Dec) · Beirut grenade (3–4 Dec) · Nvidia 10-Q miss "
         "(4 Dec) · Tunisia boat sinks (4 Dec) · Princeton freed "
         "(3 Dec) · HIV shot in Zambia (25 Nov)")
     not_yet = (
@@ -1556,11 +1556,17 @@ def build_date_check(draw):
         "Lagarde WEF chair starts ~Mar 2027 · Fed meets 9 Dec · Abu Dhabi "
         "GP race is Sunday (Hadjar pole is Saturday qualifying) · Gambia "
         "results due Sunday · MH370 search resumes Sunday")
+    on_page = "Nigeria toll reported Sat, attacks Thu–Fri"
     used = draw_labeled_lines(draw, MARGIN + 6, y0 + 16, "PREVIOUS DAYS: ",
                               prev_days, face, CONTENT_W - 12, 11, CRIMSON,
                               BODY)
-    draw_labeled_lines(draw, MARGIN + 6, y0 + 16 + used * 11, "NOT YET: ",
-                       not_yet, face, CONTENT_W - 12, 11, CRIMSON, BODY)
+    used += draw_labeled_lines(draw, MARGIN + 6, y0 + 16 + used * 11,
+                               "NOT YET: ",
+                               not_yet, face, CONTENT_W - 12, 11, CRIMSON,
+                               BODY)
+    draw_labeled_lines(draw, MARGIN + 6, y0 + 16 + used * 11,
+                       "ON THIS PAGE: ",
+                       on_page, face, CONTENT_W - 12, 11, CRIMSON, BODY)
 
 
 def build_footer(draw):

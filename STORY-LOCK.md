@@ -46,7 +46,8 @@ Locked 6 Dec 2026 ~10:20 WIB. 37 stories total: 3 heroes + 10 small panels + 24 
 #    Steinmeier + al-Sharaa attend. Sources: QNA · Doha Forum.
 # 6. NIGERIA · VIOLENCE — "At least 30 killed in Plateau villages"
 #    (CONFIRMED). Attacks Thu-Fri in Barkin Ladi; houses + churches
-#    burned; 30 dead in Exland alone (Berom youth group). Sources:
+#    burned; 30 dead in Exland alone (Berom youth group). The 30 toll
+#    was REPORTED Saturday; the attacks were Thu-Fri. Sources:
 #    Reuters · The Conclave.
 # 7. GAZA · STORM — "Winter storm floods 12 Gaza tent camps" (CONFIRMED).
 #    Flooded overnight into Sat (Al Jazeera 06:41 UTC), 4,000+ affected,
@@ -274,6 +275,22 @@ Locked 6 Dec 2026 ~10:20 WIB. 37 stories total: 3 heroes + 10 small panels + 24 
 # shifts down 11px in hero 2 ONLY (build_one_hero computes why_y from
 # the fact-line count; 2-line heroes keep the old y+174). Sources
 # unchanged: US Army · AP · BBC · Reuters.
+#
+# NIGERIA DATE CHECK NOTE (6 Dec 2026 ~18:45 WIB, Rendi: "Perbaiki dulu
+# dong jangan sampe di hukum juri pas final" — FIX ONLY, no submit):
+# Panel 6 says "Attacks Thu–Fri in Barkin Ladi" and its source line
+# reads "Sat 5 Dec" — the toll (30 killed) was REPORTED Saturday, the
+# attacks were Thursday–Friday. Criterion 1 allows "first reported",
+# and rank 2/5 do the same, but a strict final judge could still read
+# the panel as Saturday attacks and punish it — the same kind of date
+# slip that sank earlier finals (dev 97%+ collapsing at final). FIX:
+# DATE CHECK gains a third labelled line — "ON THIS PAGE: Nigeria toll
+# reported Sat, attacks Thu–Fri" — so the date split is stated on the
+# page itself. Room was freed by tightening six PREVIOUS DAYS items
+# (Fujian "broke out" cut, TSMC "breaks ground" cut, Shiveluch "began"
+# cut, St. Louis "warehouse" cut, Holiday pardon "public" cut, Beirut
+# "attack" cut); all 22 left-outs + all 7 NOT YET items still present.
+# Panel 6 itself unchanged. Sources unchanged: Reuters · The Conclave.
 Grade fix 6 Dec 2026 ~11:00 WIB: ALSO grades re-audited, 2nd source per
 CONFIRMED item (see ALSO section) — CONFIRMED 20 · REPORTED 2 · OFFICIAL 2.
 Layout follows the News 4 FINAL winners (tarekujjaman 82.35%, yana-asbes 82.02%,
