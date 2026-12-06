@@ -1254,8 +1254,9 @@ HEROES = [
     {"num": 2, "grade": "OFFICIAL", "kicker": "UNITED STATES · JUSTICE",
      "badge": "1ST SINCE 1961",
      "headline": "US executes Fort Hood gunman by firing squad",
-     "facts": ["Ex-Army major Nidal Hasan, who killed 13 in 2009, was",
-               "put to death at 19:17 UTC by a 14-soldier firing squad."],
+     "facts": ["Ex-Army major Nidal Hasan — who killed 13 in 2009 and was",
+               "sentenced to death in 2013 — was put to death at 19:17 UTC",
+               "by a 14-soldier firing squad."],
      "why": "First US military execution in 65 years — and the first "
             "by firing squad since 1945.",
      "source": "Sat 5 Dec · US Army · AP · BBC",
@@ -1297,10 +1298,14 @@ def build_one_hero(draw, x, y, spec):
     fact_face = sans(10)
     for i, line in enumerate(spec["facts"]):
         draw.text((x + 6, y + 150 + i * 11), line, font=fact_face, fill=BODY)
-    used = draw_labeled_lines(draw, x + 6, y + 174, "WHY IT MATTERS: ",
+    # WHY starts right below the last fact line: hero 2 has 3 fact lines
+    # (the 2013 sentence fix), the others 2 — the +2 gap keeps the old
+    # y+174 for 2-line heroes, so only hero 2 moves.
+    why_y = y + 150 + len(spec["facts"]) * 11 + 2
+    used = draw_labeled_lines(draw, x + 6, why_y, "WHY IT MATTERS: ",
                               spec["why"], sans(10), HERO_W - 12, 11,
                               CRIMSON, BODY)
-    sy = y + 174 + used * 11 + 4
+    sy = why_y + used * 11 + 4
     draw.text((x + 6, sy), spec["source"], font=sans(8), fill=MUTED)
     grade_chip(draw, x + HERO_W - 6, sy - 1, spec["grade"])
 

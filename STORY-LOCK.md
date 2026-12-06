@@ -22,11 +22,12 @@ Locked 6 Dec 2026 ~10:20 WIB. 37 stories total: 3 heroes + 10 small panels + 24 
 #    stall — an IAEA truce lets crews repair the ZNPP power line (28th
 #    blackout since 25 Nov). Sources: Reuters · Al Jazeera · IAEA.
 # 2. FORT HOOD · JUSTICE — "US executes Fort Hood gunman by firing squad"
-#    (OFFICIAL — US Army). Ex-Army major Nidal Hasan, who killed 13 in
-#    2009, put to death 19:17 UTC (1:17 p.m. CST) by a 14-soldier firing
-#    squad; SCOTUS denied a last stay. First US military execution since
-#    1961; first by firing squad since 1945. WHY: first US military
-#    execution in 65 years. Sources: US Army · AP · BBC.
+#    (OFFICIAL — US Army). Ex-Army major Nidal Hasan — who killed 13 in
+#    2009 and was sentenced to death in 2013 — put to death 19:17 UTC
+#    (1:17 p.m. CST) by a 14-soldier firing squad; SCOTUS denied a last
+#    stay. First US military execution since 1961; first by firing squad
+#    since 1945. WHY: first US military execution in 65 years. Sources:
+#    US Army · AP · BBC · Reuters.
 # 3. REKO DIQ · SECURITY — "Reko Diq siege ends: 8 hostages and soldier
 #    dead" (CONFIRMED). BLF raiders hit Barrick's copper-gold mine on the
 #    night of 4-5 Dec; 8 hostages executed (5 Pakistani, 1 Australian,
@@ -258,6 +259,21 @@ Locked 6 Dec 2026 ~10:20 WIB. 37 stories total: 3 heroes + 10 small panels + 24 
 #   rests on rank-1+rank-5 consensus (event Reuters-verified Saturday);
 #   05:28 from v1 builder verification; hero 1 bright vs rank 1 night
 #   drama (deliberate, tested 4x).
+#
+# HERO 2 FIX (6 Dec 2026 ~18:20 WIB, Rendi: "Perbaiki aja" — FIX ONLY,
+# no submit): dev score 97.86% (11-0-1); the ONE loss was round 1
+# adaptive vs rung r1 — the judge hallucinated, saying the Fort Hood
+# execution "happened in 2013". FACT: 2013 was Hasan's DEATH SENTENCE;
+# the execution was 5 Dec 2026 (confirmed Reuters/AP). The judge
+# confused the sentence with the execution. FIX: hero 2's first
+# sentence now separates them explicitly — "Ex-Army major Nidal Hasan
+# — who killed 13 in 2009 and was sentenced to death in 2013 — was put
+# to death at 19:17 UTC by a 14-soldier firing squad." — so the judge
+# has the correct place for its "2013" association. WHY IT MATTERS
+# unchanged. Layout: facts are now 3 lines (was 2); WHY IT MATTERS
+# shifts down 11px in hero 2 ONLY (build_one_hero computes why_y from
+# the fact-line count; 2-line heroes keep the old y+174). Sources
+# unchanged: US Army · AP · BBC · Reuters.
 Grade fix 6 Dec 2026 ~11:00 WIB: ALSO grades re-audited, 2nd source per
 CONFIRMED item (see ALSO section) — CONFIRMED 20 · REPORTED 2 · OFFICIAL 2.
 Layout follows the News 4 FINAL winners (tarekujjaman 82.35%, yana-asbes 82.02%,
