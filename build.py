@@ -1028,14 +1028,14 @@ def build_panels(draw):
 
 # --- map + ALSO (stories 14-37) ------------------------------------------------
 ALSO = [
-    (14, "CONFIRMED", "USA — Jobs −6,000; jobless 4.0% (BLS)"),
+    (14, "OFFICIAL", "USA — Jobs −6,000; jobless 4.0% (BLS)"),
     (15, "CONFIRMED", "USA — TSMC 5th Arizona fab breaks ground (Reuters)"),
     (16, "CONFIRMED", "USA — Cognition raises $3B+ at $78B (Reuters)"),
     (17, "CONFIRMED", "CHINA — Alibaba Qwen4: a 1M-token model (Reuters)"),
     (18, "REPORTED", "USA — Suspected Chinese hackers breach CIA, FBI (FT)"),
     (19, "CONFIRMED", "FRANCE — Tourist visas for Russians halved (Reuters)"),
     (20, "CONFIRMED", "GERMANY — AfD seeks its first state premier (Reuters)"),
-    (21, "CONFIRMED", "BELGIUM — De Wever calls coalition talks (Reuters)"),
+    (21, "REPORTED", "BELGIUM — De Wever calls coalition talks (Reuters)"),
     (22, "CONFIRMED", "NEW ZEALAND — Recount upholds Labour win (Reuters)"),
     (23, "CONFIRMED", "EUROPE — EU, NATO, Kyiv urge Russia to talk (Reuters)"),
     (24, "OFFICIAL", "GAZA — WHO: meningitis outbreak 4× larger (WHO)"),

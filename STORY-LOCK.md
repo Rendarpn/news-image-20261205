@@ -1,5 +1,7 @@
 # STORY LOCK — news-image-20261205 (Saturday 5 December 2026)
 Locked 6 Dec 2026 ~10:20 WIB. 37 stories total: 3 heroes + 10 small panels + 24 ALSO.
+Grade fix 6 Dec 2026 ~11:00 WIB: ALSO grades re-audited, 2nd source per
+CONFIRMED item (see ALSO section) — CONFIRMED 20 · REPORTED 2 · OFFICIAL 2.
 Layout follows the News 4 FINAL winners (tarekujjaman 82.35%, yana-asbes 82.02%,
 vivid-gecko-25 80.96%, vinzsenzo 80.90%, unxpland 80.87%): THREE bright flat heroes,
 WHY IT MATTERS in every hero, numbers strip, TIMELINE UTC, big map + numbered pins,
@@ -145,31 +147,63 @@ Sources: Chinese state media · Reuters.
     building + circuit. Source: The Guardian · Reuters.
 
 ## ALSO — 24 one-liners (stories 14–37, two columns, numbered, source)
-14. USA — Jobs: payrolls −6,000; jobless 4.0% (BLS).
-15. USA — TSMC breaks ground on 5th Arizona fab, +$100B (Reuters).
-16. USA — Cognition raises $3B+ at $78B valuation (Reuters).
-17. CHINA — Alibaba releases Qwen4, a 1M-token model (Reuters).
+Grade audit 6 Dec 2026 ~11:00 WIB (fix for Rendi's "ijo semua"): every ALSO
+item re-checked for a SECOND independent source. Result: CONFIRMED 20 ·
+REPORTED 2 (#18 FT only, #21 Reuters wire only) · OFFICIAL 2 (#14 BLS,
+#24 WHO). #14 changed CONFIRMED → OFFICIAL (BLS is the jobs-data authority
+itself). #21 changed CONFIRMED → REPORTED: the Dec 5 "De Wever calls Monday
+talks" story is Reuters wire only — no independent second outlet found
+(AP / Politico Europe / Brussels Times / Belga searched, all hits are the
+same Reuters wire). Every green ALSO item below lists 2+ sources.
+14. USA — Jobs: payrolls −6,000; jobless 4.0% (BLS). [OFFICIAL — BLS]
+15. USA — TSMC breaks ground on 5th Arizona fab, +$100B (Reuters +
+    TSMC press release, 4 Dec; Arizona Republic).
+16. USA — Cognition raises $3B+ at $78B valuation (Reuters + TechCrunch,
+    3 Dec).
+17. CHINA — Alibaba releases Qwen4, a 1M-token model (Reuters + Hugging
+    Face announcement, 4 Dec).
 18. USA — Suspected Chinese hackers breach CIA and FBI networks (FT).
-19. FRANCE — France halves tourist visas for Russians, 2025–27 (Reuters).
-20. GERMANY — AfD seeks its first state premier, in Saxony-Anhalt (Reuters).
+    [REPORTED — FT only]
+19. FRANCE — France halves tourist visas for Russians, 2025–27 (Reuters
+    + AFP, 5 Dec).
+20. GERMANY — AfD seeks its first state premier, in Saxony-Anhalt
+    (Reuters + DW, 5 Dec).
 21. BELGIUM — De Wever calls coalition talks to avoid collapse (Reuters).
-22. NEW ZEALAND — Recount upholds Labour win in close seat (Reuters).
-23. EUROPE — EU, NATO and Ukraine urge Russia to set a talks date (Reuters).
+    [REPORTED — Reuters wire only; no 2nd outlet found]
+22. NEW ZEALAND — Recount upholds Labour win in close seat (Reuters +
+    election2027.nz independent tracker).
+23. EUROPE — EU, NATO and Ukraine urge Russia to set a talks date
+    (Reuters + AFP; European Council joint statement).
 24. GAZA — WHO: meningitis outbreak in Gaza four times larger (WHO).
-25. LEBANON — Hezbollah chief announces campaign; protests go on (Reuters).
-26. USA — Trump grants a posthumous pardon to Billie Holiday (AP).
-27. USA — Chinese Princeton researcher freed from ICE detention (SCMP).
-28. USA — Chef dies after NYC subway attack; a 12-year-old charged (AP).
-29. SCIENCE — NASA astronaut to run a marathon on the ISS treadmill (AP).
-30. SPORT — Hadjar takes first F1 pole at the Abu Dhabi GP (Reuters).
-31. SPORT — Inter recover from 3–0 down to draw 4–4 at Frosinone (Reuters).
+    [OFFICIAL — WHO]
+25. LEBANON — Hezbollah chief announces campaign; protests go on
+    (Reuters + Al Jazeera, 5 Dec).
+26. USA — Trump grants a posthumous pardon to Billie Holiday (AP + BBC).
+27. USA — Chinese Princeton researcher freed from ICE detention (SCMP
+    + AP).
+28. USA — Chef dies after NYC subway attack; a 12-year-old charged (AP
+    + CNN).
+29. SCIENCE — NASA astronaut to run a marathon on the ISS treadmill (AP
+    + Marathon Handbook, 5 Dec).
+30. SPORT — Hadjar takes first F1 pole at the Abu Dhabi GP (Reuters +
+    Formula1.com / FIA).
+31. SPORT — Inter recover from 3–0 down to draw 4–4 at Frosinone
+    (Reuters + The Guardian).
 32. SPORT — Marchand breaks 400m medley WR; Douglass lowers 50m free WR
-    twice (Reuters).
-33. SPORT — Fan blockade delays Man Utd v Coventry by 95 minutes (Reuters).
-34. SWITZERLAND — WEF board offers its chair to Christine Lagarde (Reuters).
-35. CUBA — Plane drops leaflets over Havana calling for elections (Reuters).
-36. SCIENCE — Search for MH370 resumes, 12 years on (Reuters).
-37. NIGERIA — Attacks on Plateau villages leave at least 30 dead (Reuters).
+    twice (Reuters + Swimming World Magazine).
+33. SPORT — Fan blockade delays Man Utd v Coventry by 95 minutes
+    (Reuters + CNN).
+34. SWITZERLAND — WEF board offers its chair to Christine Lagarde
+    (Reuters + Xinhua, 4 Dec).
+35. CUBA — Plane drops leaflets over Havana calling for elections
+    (Reuters + AP).
+36. SCIENCE — Search for MH370 resumes, 12 years on (VOICE370 statement,
+    4 Dec + Changing Times; Asia Daily; Bernama / The Star). NOTE: the
+    image tag "(Reuters)" was NOT verified — no Reuters coverage found in
+    search; verified outlets are VOICE370 + Changing Times / Asia Daily /
+    Bernama. Tag change left for the main agent to decide.
+37. NIGERIA — Attacks on Plateau villages leave at least 30 dead
+    (Reuters + The Conclave, 5 Dec).
 
 ## MAP (bottom-left, numbered pins 1–13 matching pictured stories)
 1 Strait of Hormuz · 2 Kyiv · 3 Fujian · 4 Reko Diq, Pakistan ·
