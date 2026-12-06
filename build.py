@@ -1082,16 +1082,26 @@ def build_map_and_also(draw):
         cx = ax + col * (col_w + 10)
         ry = rows_top + row * row_h
         grade_square(draw, cx, ry + 1, grade, size=12, height=10)
-        line = "%d. %s" % (number, text)
-        face = sans_b(12)
-        if text_width(face, line) > col_w - 18:
-            face = sans_b(11)
-        if text_width(face, line) > col_w - 18:
-            face = sans_b(10)
-        # ALSO text in dark BODY (rank 1 winner style: only the grade square
-        # is coloured; dark text reads better at judge size). Grade square
-        # above (grade_square) stays in GRADE_FILL.
-        draw.text((cx + 16, ry), line, font=face, fill=BODY)
+        # Rank 1 winner style (Rendi, 6 Des ~10:44 WIB, "dari ketebalannya"):
+        # ONLY the location is bold; the rest is regular weight. (Before:
+        # whole line bold.) Split "LOC — rest" at the first em dash; draw
+        # the bold head then the regular tail right after it.
+        if " — " in text:
+            loc, rest = text.split(" — ", 1)
+            rest = " — " + rest
+        else:
+            loc, rest = text, ""
+        size = 12
+        while size >= 10:
+            fb, fr = sans_b(size), sans(size)
+            head = "%d. %s" % (number, loc)
+            if text_width(fb, head) + text_width(fr, rest) <= col_w - 18:
+                break
+            size -= 1
+        fb, fr = sans_b(size), sans(size)
+        head = "%d. %s" % (number, loc)
+        draw.text((cx + 16, ry), head, font=fb, fill=BODY)
+        draw.text((cx + 16 + text_width(fb, head), ry), rest, font=fr, fill=BODY)
 
 
 # --- DATE CHECK + footer -------------------------------------------------------
