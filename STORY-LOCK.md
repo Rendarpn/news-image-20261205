@@ -1,5 +1,263 @@
 # STORY LOCK — news-image-20261205 (Saturday 5 December 2026)
 Locked 6 Dec 2026 ~10:20 WIB. 37 stories total: 3 heroes + 10 small panels + 24 ALSO.
+
+# === V2 REBUILD (locked 6 Dec 2026, builder session; verified 6 Dec ~18:00 WIB) ===
+# WHY REBUILD: v1 heroes were F-16 (4 Dec) + Fujian (4 Dec) + Kyiv. The
+# consensus of the dev top 5 is Ukraine + Fort Hood + Reko Diq as heroes,
+# and ade-alam (rank 3 dev, 99.1164%, target to beat) left F-16/Fujian/
+# Sarov/Bolton/payrolls/WHO-meningitis OUT. v2 swaps the heroes, promotes
+# Gambia/Doha/Nigeria/Gaza/Houthi/Venezuela/Tianwen-2/Hadjar/Chelsea/Bolivia
+# to panels, adds ALSO dots on the map (ade-alam has none), and keeps the
+# full red DATE CHECK box (ade-alam has one line). 35 stories total:
+# 3 heroes + 10 panels + 22 ALSO. Every fact below was verified 6 Dec
+# against a named source (Reuters/AP/AFP/BBC/US Army/CNSA/IEC/QNA/IAEA/
+# BLS/WHO/State Dept) via web search; nothing is copied from the top-5
+# images' text.
+#
+# HEROES (1-3, each with WHY IT MATTERS):
+# 1. UKRAINE · WAR — "Russian missiles kill 12 across Ukraine" (CONFIRMED).
+#    05:28 UTC barrage hit Kyiv (2 dead, 17 hurt) and the Kaniv dam; Russia
+#    launched 123 drones + 25 cruise missiles (Zelenskyy: all 25 cruise
+#    missiles downed). WHY: strikes keep hitting cities as peace talks
+#    stall — an IAEA truce lets crews repair the ZNPP power line (28th
+#    blackout since 25 Nov). Sources: Reuters · Al Jazeera · IAEA.
+# 2. FORT HOOD · JUSTICE — "US executes Fort Hood gunman by firing squad"
+#    (OFFICIAL — US Army). Ex-Army major Nidal Hasan, who killed 13 in
+#    2009, put to death 19:17 UTC (1:17 p.m. CST) by a 14-soldier firing
+#    squad; SCOTUS denied a last stay. First US military execution since
+#    1961; first by firing squad since 1945. WHY: first US military
+#    execution in 65 years. Sources: US Army · AP · BBC.
+# 3. REKO DIQ · SECURITY — "Reko Diq siege ends: 8 hostages and soldier
+#    dead" (CONFIRMED). BLF raiders hit Barrick's copper-gold mine on the
+#    night of 4-5 Dec; 8 hostages executed (5 Pakistani, 1 Australian,
+#    2 South Africans), 7 gunmen + 1 soldier killed; 1,000+ workers
+#    evacuated; Barrick suspends operations. WHY: one of the world's
+#    biggest untapped copper-gold deposits, shut by a siege. Sources:
+#    AP · Reuters · Barrick.
+#
+# PANELS 4-13 (category + headline + 2 lines + source + grade chip):
+# 4. THE GAMBIA · ELECTION — "Gambia finishes marble vote; count begins"
+#    (CONFIRMED). 1,146,474 registered voters (1.15M), polls 08:00-17:00
+#    GMT, 1,773 stations, 7 candidates; Barrow seeks a 3rd term; results
+#    due Sunday. Sources: IEC · AP · Al Jazeera.
+# 5. QATAR · DIPLOMACY — "Doha Forum opens on 'global trust'" (OFFICIAL).
+#    24th forum, 6,750 participants from 126 countries, Guterres +
+#    Steinmeier + al-Sharaa attend. Sources: QNA · Doha Forum.
+# 6. NIGERIA · VIOLENCE — "At least 30 killed in Plateau villages"
+#    (CONFIRMED). Attacks Thu-Fri in Barkin Ladi; houses + churches
+#    burned; 30 dead in Exland alone (Berom youth group). Sources:
+#    Reuters · The Conclave.
+# 7. GAZA · STORM — "Winter storm floods 12 Gaza tent camps" (CONFIRMED).
+#    Flooded overnight into Sat (Al Jazeera 06:41 UTC), 4,000+ affected,
+#    1.4m live in tents. Sources: Al Jazeera · Anadolu.
+# 8. SAUDI ARABIA · YEMEN — "Saudis down Houthi missile aimed at Riyadh"
+#    (CONFIRMED). Coalition intercepts a ballistic missile + a drone early
+#    Saturday; Houthis also hit Farasan port pier (limited damage, no
+#    injuries). Sources: Reuters · Al Jazeera.
+# 9. VENEZUELA · POLITICS — "Stones thrown at Machado's convoy"
+#    (CONFIRMED). En route to the Coromoto shrine in Guanare; no
+#    injuries; convoy continued. Sources: Reuters · AFP.
+# 10. CHINA · SPACE — "Tianwen-2 samples asteroid Kamo'oalewa" (OFFICIAL).
+#     03:59 UTC, smallest body ever sampled; samples reach Earth Nov 2027.
+#     Sources: CNSA · SpaceNews.
+# 11. UAE · FORMULA 1 — "Hadjar takes first F1 pole at Abu Dhabi"
+#     (CONFIRMED). 1:23.956, beats Antonelli by 0.117, Russell 3rd; race
+#     is Sunday. Sources: Formula1.com · Reuters.
+# 12. ENGLAND · FOOTBALL — "Chelsea beat 10-man Liverpool 3-0"
+#     (CONFIRMED). Caicedo 17', Emegha 82', Estevao 87'; Barcola sent off.
+#     Sources: Reuters · Guardian.
+# 13. BOLIVIA · UNREST — "Diesel strike hits day six nationwide"
+#     (CONFIRMED). Strike in 6th day (began 30 Nov); union walked out of
+#     talks 4 Dec, talks resume 7 Dec; roadblocks in Santa Cruz.
+#     Sources: Reuters · Infobae.
+#
+# ALSO 14-35 (two columns, 11 rows; location BOLD + grade square):
+# 14. IRAN — IRGC claims 5 tankers caught fire in Gulf (IRGC) [CLAIM —
+#     unverified; UKMTO confirms a tanker hit off Fujairah 04:56 GMT]
+# 15. GLOBAL — Bitcoin crashes to $40,782; $4.3B liquidated (CoinDesk)
+#     [CONFIRMED — CoinDesk + Bitcoin.com]
+# 16. USA — Trump names Waltz press secretary, from 1 Jan (Reuters)
+#     [CONFIRMED — announced Fri night US = early Sat UTC]
+# 17. INDIA — SpiceJet halts scheduled flights 5-10 Dec (SpiceJet)
+#     [OFFICIAL — airline's own statement, Fri evening]
+# 18. GLOBAL — Nvidia misses 10-Q deadline; Nasdaq -2.4% (Reuters)
+#     [CONFIRMED]
+# 19. HEALTH — HIV shot for $40 a year reaches Zambia (Global Fund)
+#     [CONFIRMED]
+# 20. AFRICA — 23 die off Tunisia; 14 rescued (AFP) [CONFIRMED]
+# 21. WORLD — MI6 chief warns of "potentially catastrophic" AI risks
+#     (Guardian) [CONFIRMED — Metreweli speech at Doha Forum, Sat]
+# 22. DR CONGO — West bloc tells rebels to halt push on Uvira (US State)
+#     [OFFICIAL — ICG joint statement, 5 Dec]
+# 23. NEW ZEALAND — Recounts keep Labour seats; no majority (Electoral
+#     Commission) [OFFICIAL — Wairarapa + Hamilton East (by 189)]
+# 24. BRAZIL — Top court nears OK of law that could cut Bolsonaro term
+#     (AJ) [CONFIRMED — AJ + BBC; 5 of 10 justices for it, 5 Dec]
+# 25. UGANDA — Bus-taxi crash kills 10 in Kassanda (Uganda Police)
+#     [CONFIRMED — police + Ugandan outlets]
+# 26. USA — SpaceX launches NROL-132; F9 lands (SpaceX) [CONFIRMED —
+#     21:00 UTC, Vandenberg]
+# 27. AUSTRALIA — Sydney cools after 40C heatwave peak (BoM) [CONFIRMED
+#     — peak was Friday; Sat highs in the high 20s]
+# 28. FRANCE — Tourist visas for Russians halved (Reuters) [CONFIRMED]
+# 29. GERMANY — AfD seeks its first state premier (Reuters) [CONFIRMED]
+# 30. BELGIUM — De Wever calls coalition talks (Reuters) [REPORTED —
+#     Reuters wire only]
+# 31. GREECE — Tax portal goes offline after cyberattack (BBC)
+#     [CONFIRMED — BBC + Security Affairs + Reuters; portal myAADE down
+#     ~3 hrs Sat afternoon 12:45–15:30 local; attack itself detected Fri]
+# 32. ITALY — Meloni pledges €2.5B energy-bill relief (Bloomberg)
+#     [CONFIRMED — Bloomberg via AInvest, published 5 Dec; Meloni spoke at
+#     Atreju Sat 5 Dec, launching her 2027 reelection bid]
+# 33. EUROPE — EU, NATO, Kyiv urge Russia to set a talks date (Reuters)
+#     [CONFIRMED]
+# 34. USA — Princeton researcher freed from ICE detention (SCMP)
+#     [CONFIRMED]
+# 35. SCIENCE — MH370 search resumes, 12 years on (Bernama) [CONFIRMED]
+#
+# NUMBERS STRIP (6, all Saturday, superscript pin = story number):
+# 12+ (1, killed in Ukraine) · 8 (3, hostages dead, Reko Diq) · 65 yrs
+# (2, since last US military execution) · 1.15M (4, registered Gambia
+# voters) · 123 (1, Russian drones launched) · 6,750 (5, delegates at
+# 24th Doha Forum).
+#
+# TIMELINE UTC (6): 00:29 Houthi missile downed · 03:59 Tianwen-2 samples
+# asteroid · 05:28 Kyiv barrage, 2 dead · 08:00 Gambia polls open ·
+# 14:00 Hadjar on pole · 19:17 Hasan executed.
+#
+# MAP: pins 1-13 (10 SPACE, no ground pin) + ALSO dots coloured by region
+# (14 Hormuz, 16 Washington, 17 Delhi, 18 Santa Clara, 19 Lusaka,
+# 20 Tunis, 21 London, 22 Uvira, 23 Wellington, 24 Brasilia, 25 Kassanda,
+# 26 Vandenberg, 27 Sydney, 28 Paris, 29 Berlin, 30 Brussels, 31 Athens,
+# 32 Rome, 34 Princeton, 35 Indian Ocean; 15 Bitcoin = global, no dot;
+# 33 Brussels shares dot 30).
+#
+# DATE CHECK (red box, LEFT OUT + NOT YET):
+# LEFT OUT: F-16 down Friday (4 Dec) · Fujian fire broke out Friday night
+# (4 Dec) · Sarov blast Thursday (3 Dec — CORRECTED: v1 said Friday) ·
+# Bolton sentenced Friday (4 Dec) · US payrolls -6,000 out Friday (4 Dec) ·
+# WHO meningitis warning Friday (4 Dec) · Holiday pardon made public
+# Friday (4 Dec) · Havana leaflets (4 Dec) · Ethiopia overhaul (3 Dec) ·
+# Kyiv mall strike (3 Dec) · Nauru HIV tests (1 Dec) · India 850-seat bill
+# (6 Dec) · Sydney heat peaked Friday (4 Dec) · TSMC 5th Arizona fab
+# breaks ground Friday (4 Dec — Reuters, Dec 4 ceremony) · Qwen4 released
+# Friday (4 Dec — weights out Dec 4, 11:06 JST) · Shiveluch eruption began
+# Friday (4 Dec — ~04:04 UTC, ash ~10 km, red aviation alert) · St. Louis
+# warehouse fire Friday (4 Dec — 5-alarm, ~18:15 local) · Beirut grenade
+# attack (3–4 Dec — airport road patrol, 3 soldiers wounded).
+# NOT YET: Waltz starts 1 Jan 2027 · Tianwen-2 samples reach Earth Nov 2027 ·
+# Lagarde WEF chair starts ~Mar 2027 · Fed meets 9 Dec · Abu Dhabi GP race
+# is Sunday (Hadjar pole is Saturday qualifying) · Gambia results due Sunday.
+#
+# REGIONS (recount, must sum to 35): Europe 9 (1, 12, 21, 28, 29, 30, 31,
+# 32, 33) · N. America 5 (2, 16, 18, 26, 34) · Asia 3 (3, 17, 35) · Africa 6
+# (4, 6, 19, 20, 22, 25) · Middle East 5 (5, 7, 8, 11, 14) · S. America 3
+# (9, 13, 24) · Oceania 2 (23, 27) · Global/Space 2 (10, 15). Sum:
+# 9+5+3+6+5+3+2+2 = 35. ✓ 6 continents + space.
+#
+# MAXIMISATION (Rendi, 6 Dec ~17:00 WIB, "Ya maksimalkan lah"):
+# - Top bar now counts the pictured stories honestly: "35 STORIES ·
+#   6 CONTINENTS · 13 PICTURED · ALL DATED 5 DEC · TIMES UTC".
+# - ALSO 31/32 swapped after verification: TSMC groundbreaking was Fri
+#   4 Dec (Reuters) and Qwen4 weights came out Fri 4 Dec (Hugging Face) —
+#   both OUT, both named in DATE CHECK. Replacements are Saturday: Greece
+#   myAADE portal offline ~3 hrs Sat afternoon (BBC) and Meloni's Atreju
+#   speech Sat with the €2.5B energy decree (Bloomberg).
+# - DATE CHECK now names 18 left-outs (was 13): + TSMC, Qwen4, Shiveluch,
+#   St. Louis fire, Beirut grenade attack — each verified not-5-Dec.
+# - KYIV HERO, DARK vs BRIGHT (decision 6 Dec ~17:30 WIB, A/B rendered):
+#   a night version was built and rendered (dark sky, moon, lit windows,
+#   rooftop fire, glowing candles) and compared at full size + 300px.
+#   BRIGHT KEPT: golden-domed churches + flag identify Kyiv instantly at
+#   300px; the night version's buildings are anonymous dark blocks, its
+#   gold dome reads as a second moon, and the moon collides with the
+#   "12 KILLED" badge. The page already carries its one dark accent (the
+#   Hadjar night panel) per the V6 spec — a second dark block dilutes it.
+#   The night painter was removed from build.py after the test.
+# - BITCOIN DATA-VIZ PANEL (considered, REJECTED 6 Dec): Bitcoin's crash
+#   is verified (CoinDesk, $40,782 low, $4.3B liquidated) and IS on the
+#   page as ALSO #15. A chart panel would have to displace one of the 10
+#   consensus panels (Gambia/Doha/Nigeria/Gaza/Houthi/Machado/Tianwen-2/
+#   Hadjar/Chelsea/Bolivia) and cost geographic breadth; the footer legend
+#   would also need a 5th grade (DATA). One data-viz is not on the page
+#   either (Nvidia is ALSO #18) — the panel set is stronger without a
+#   chart. Not forced, per the brief.
+# - MAP BUG FOUND + FIXED 6 Dec ~17:00 WIB: an edit replaced the pin loop
+#   with the dots loop, so the render had NO numbered pins (legend said
+#   "PINS 1–13" but only dots were drawn). Caught by a pixel scan of the
+#   render (0 crimson pin clusters). Pin loop restored; re-scan verified
+#   all 12 pins (n≈114–123 px each) + 4 red/amber dots at expected coords.
+#
+# V2 vs ade-alam (rank 3 dev, 31 stories): MORE stories (35 vs 31) · map
+# ALSO dots (ade-alam: none) · full DATE CHECK box (ade-alam: one line) ·
+# Bolivia panel = South America pictured (ade-alam: Brazil ALSO only) ·
+# same consensus heroes · same strip numbers except ours add 123 drones.
+# V2 vs rank 1 (30 stories): more stories + DATE CHECK box + ALSO dots.
+# V2 vs rank 5 (33 stories): more stories + DATE CHECK box.
+# RISKS: Bolivia panel rests on Reuters (30 Nov start) + Infobae/AA
+# reporting of the 5 Dec status (no single wire story for "day six" seen);
+# Waltz ALSO relies on Fri-night-US = Sat-UTC timing (Reuters Dec 5 wire).
+#
+# V2 AUDIT CORRECTIONS (zero-defect audit, 6 Dec ~18:00-18:45 WIB,
+# Rendi: "jangan ada celah atau cacat"):
+# - MASTHEAD NAVY (6 Dec ~17:20, applied): side-by-side at full size +
+#   300px showed rank 1's white/gold date on navy beats our navy serif on
+#   cream. Navy band y22-82, "Saturday " white + "5 December" gold +
+#   " 2026" white, deck white italic. Band merges with the navy top bar.
+# - KYIV HERO FINAL = BRIGHT (6 Dec ~17:40, after FOUR night iterations):
+#   night v1 moon collided with the badge + dome read as a second moon;
+#   night2 (pylon, fire glow, candles) glow read as a hill; night3
+#   (flatter glow, smoke column) still blobby; night4 (+dark building
+#   behind glow) still an orange mound, not a burning building. Rank 1
+#   proves a night hero CAN work, but my execution did not beat bright.
+#   Bright (churches + flag + 12 candles) identifies Kyiv instantly at
+#   300px. Suns moved clear of badges: Kyiv (x0+82..106), Reko (x0+88..112).
+# - FOUR ALSO ITEMS REMOVED — v1 carry-overs with WRONG dates (caught by
+#   the audit's re-verification of every ALSO date, 6 Dec):
+#   #18 Nvidia 10-Q: deadline was FRI 4 Dec (shares -7.8% Fri; late
+#   notice filed after Fri close). Replaced: WAMENA airlift (Antara +
+#   USINDO, Sat 5 Dec, 3 Hercules, 6 sorties, 100-120 pax/flight).
+#   CONFIRMED. Dot: Wamena (138.9, -4.1) ASIA.
+#   #19 HIV Zambia: shipments arrived WED 25 Nov (AP wire 25 Nov; BBC
+#   26 Nov). Replaced: KZN GALES (IOL, Sat 5 Dec 06:06 UTC, lighthouse
+#   collapsed at Amanzimtoti). REPORTED (1 outlet). Dot: (31.0, -30.0) AFR.
+#   #20 Tunisia: boat sank FRI 4 Dec (Reuters TUNIS Dec 4; AJ 4 Dec).
+#   Replaced: LEVERKUSEN 3-1 Gladbach (Schick late hat-trick, Sat 5 Dec,
+#   Reuters). CONFIRMED. Dot: (6.98, 51.03) EU, nudge (+14,+2).
+#   #34 Princeton: freed THU 3 Dec ~midnight (judge's order 3 Dec).
+#   Replaced: MAN UTD 3-1 Coventry (Pochettino's first win, Sat 5 Dec,
+#   IANS). CONFIRMED. Dot: Manchester (-2.2, 53.5) EU, nudge (-18,-16).
+#   All four removed items are now named in DATE CHECK (22 left-outs).
+#   #35 MH370 reworded "search TO resume" + "resumes Sunday" added to
+#   NOT YET (families announced late Sat; resumption is Sunday).
+# - MAP DOT ARITHMETIC ERROR (caught by pixel scan, 6 Dec): Manchester
+#   dot first landed at (161,685) — my px math was wrong (true lon
+#   position is 173, not 163) — it overlapped pin 12 London (pin cluster
+#   n=71 vs ~120). Fixed nudge (-18,-16) -> (155,679), 14.9px clear;
+#   re-scan: 16 reddish clusters, pin 12 n=105, Manchester dot 25px at
+#   (155,679). Tightest pair on the map: Leverkusen dot (195,700) is
+#   11.7px from the London dot — verified separate by scan + zoom.
+# - SECOND-OUTLET RE-VERIFICATION (6 Dec, all kept CONFIRMED): France
+#   visas (France 24 + Le Monde + Straits Times, Sat) · AfD (Reuters +
+#   DPA + Politico, Sat) · Meloni €2.5B (Bloomberg + LaPresse + AInvest,
+#   Sat) · Belgium stays REPORTED (Reuters wire only) · EU/NATO statement
+#   declared Fri evening, published overnight 5 Dec — same "reported
+#   Saturday" standard as Waltz #16.
+# - REGIONS RECOUNT after replacements (sums to 35): Europe 11 (1, 12,
+#   20, 21, 28, 29, 30, 31, 32, 33, 34) · N. America 3 (2, 16, 26) ·
+#   Asia 4 (3, 17, 18, 35) · Africa 5 (4, 6, 19, 22, 25) · Middle East 5
+#   (5, 7, 8, 11, 14) · S. America 3 (9, 13, 24) · Oceania 2 (23, 27) ·
+#   Global/Space 2 (10, 15). 11+3+4+5+5+3+2+2 = 35. ✓
+# - LOCK CORRECTIONS: #23 NZ grade is CONFIRMED in code (Reuters +
+#   Electoral Commission), not OFFICIAL as the v2 ALSO list above says.
+#   The Bitcoin data-viz note above says "Nvidia is ALSO #18" — outdated:
+#   #18 is now Wamena; Nvidia is a DATE CHECK left-out.
+# - FINAL RENDER (v2 + audit fixes): md5 e1864c06ea0dfd678c83832c527be66f,
+#   728,144 bytes, 1024x1024, byte-identical 2x. Audit A-K: all pass
+#   (see builder final report). Residual risks: timeline 00:29 minute
+#   rests on rank-1+rank-5 consensus (event Reuters-verified Saturday);
+#   05:28 from v1 builder verification; hero 1 bright vs rank 1 night
+#   drama (deliberate, tested 4x).
 Grade fix 6 Dec 2026 ~11:00 WIB: ALSO grades re-audited, 2nd source per
 CONFIRMED item (see ALSO section) — CONFIRMED 20 · REPORTED 2 · OFFICIAL 2.
 Layout follows the News 4 FINAL winners (tarekujjaman 82.35%, yana-asbes 82.02%,

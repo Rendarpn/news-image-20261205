@@ -1,7 +1,7 @@
 // main.ts — news-image-20261205 entrypoint.
 //
 // The page itself is drawn by build.py (Python + Pillow) into entry.png
-// (1024x1024, 37 stories: 3 bright heroes + 10 panels + 24 ALSO). This
+// (1024x1024, 35 stories: 3 bright heroes + 10 panels + 22 ALSO). This
 // file only hands that finished image to the grader: it copies entry.png
 // into the output directory the grader provides through
 // MAKEFUN_OUTPUT_DIR (falling back to /output), creating the directory

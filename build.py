@@ -9,10 +9,17 @@
 # 82.02%, vivid-gecko-25 80.96%, vinzsenzo 80.90%, unxpland 80.87%):
 # masthead + numbers strip + TIMELINE UTC + THREE bright flat heroes (each
 # with WHY IT MATTERS) + 10 small panels + big map with numbered pins +
-# ALSO (24, two columns) + DATE CHECK (red box) + grade legend.
+# ALSO dots coloured by region + ALSO (22, two columns) + DATE CHECK
+# (red box) + grade legend.
 # Dev does NOT predict final (News 3: 97.79% -> 58.35%; News 4 v6:
 # 97.51% -> 40.93%). This page is built for the FINAL: consensus heroes,
 # breadth, readability, faithfulness, craft.
+#
+# V2 REBUILD (6 Dec 2026): heroes are now Kyiv / Fort Hood / Reko Diq
+# (the consensus of the dev top 5; v1's F-16 + Fujian heroes were 4 Dec
+# events and are now named in DATE CHECK as left out). 35 stories: 3
+# heroes + 10 panels + 22 ALSO. Map carries numbered pins 1-13 for the
+# pictured stories plus region-coloured dots for the ALSO stories.
 #
 # Render quality: layout in 1024 coordinates, glyphs rasterized at 2x
 # (SCALE=2, 2048 canvas), downscaled to 1024 with LANCZOS. Liberation
@@ -358,27 +365,72 @@ def paint_map(draw, box):
         label = str(number)
         tw = text_width(pin_face, label)
         draw.text((cx - tw / 2, cy - 5), label, font=pin_face, fill=WHITE)
+    # ALSO dots (smaller, region-coloured, numbered in white)
+    dot_face = sans_b(6)
+    for number, lon, lat, region, ndx, ndy in ALSO_DOTS:
+        px, py = project(lon, lat)
+        cx, cy = px + ndx, py + ndy
+        if ndx or ndy:
+            draw.line([(px, py), (cx, cy)], fill=(90, 60, 60), width=1)
+        draw.ellipse([cx - 5, cy - 5, cx + 5, cy + 5],
+                     fill=REGION_COLORS[region], outline=WHITE, width=1)
+        label = str(number)
+        tw = text_width(dot_face, label)
+        draw.text((cx - tw / 2, cy - 4), label, font=dot_face, fill=WHITE)
 
+
+# Region colours for the ALSO dots (EU / N. America / Asia / Africa /
+# Middle East / S. America / Oceania).
+REGION_COLORS = {
+    "EU": (31, 78, 121), "NA": (30, 107, 58), "AS": (178, 106, 0),
+    "AF": (106, 61, 154), "ME": (164, 42, 55), "SA": (0, 128, 128),
+    "OC": (172, 140, 53),
+}
+
+# (number, lon, lat, region, nudge_dx, nudge_dy) — ALSO stories with a
+# place. No dot for 15 (Bitcoin, global) or 33 (Brussels, shares dot 30).
+ALSO_DOTS = [
+    (14, 56.5, 26.5, "ME", 0, 14),    # Strait of Hormuz
+    (16, -77.0, 38.9, "NA", 0, 0),    # Washington, DC
+    (17, 77.2, 28.6, "AS", 10, -6),   # New Delhi
+    (18, 138.9, -4.1, "AS", 0, 0),    # Wamena, Papua
+    (19, 31.0, -30.0, "AF", 0, 0),   # Amanzimtoti, KwaZulu-Natal
+    (20, 6.98, 51.03, "EU", 14, 2),  # Leverkusen
+    (21, -0.1, 51.5, "EU", 14, 12),   # London (MI6) — offset from pin 12
+    (22, 29.1, -3.4, "AF", 0, 0),     # Uvira, DR Congo
+    (23, 174.8, -41.3, "OC", -6, 0),  # Wellington
+    (24, -47.9, -15.8, "SA", 0, 0),   # Brasilia
+    (25, 31.8, 0.5, "AF", 12, -8),    # Kassanda, Uganda
+    (26, -120.6, 34.7, "NA", -8, 10), # Vandenberg
+    (27, 151.2, -33.9, "OC", 0, 0),   # Sydney
+    (28, 2.35, 48.85, "EU", 0, 0),    # Paris
+    (29, 13.4, 52.5, "EU", 0, -8),    # Berlin
+    (30, 4.35, 50.85, "EU", -14, 12), # Brussels
+    (31, 23.7, 37.98, "EU", -14, 10),  # Athens
+    (32, 12.5, 41.9, "EU", 14, -8),   # Rome
+    (34, -2.2, 53.5, "EU", -18, -16),  # Manchester
+    (35, 95.0, -32.0, "AS", 0, 0),    # MH370 search area, Indian Ocean
+]
 
 # (number, lon, lat, nudge_dx, nudge_dy) — nudges keep clustered pins apart.
 MAP_PINS = [
-    (1, 56.5, 26.5, 0, 0),       # Strait of Hormuz — hero 1
-    (2, 30.5, 50.5, -8, 6),      # Kyiv — hero 2
-    (3, 118.0, 25.5, 0, 0),      # Fujian, China — hero 3
-    (4, 62.0, 29.0, 0, 0),       # Reko Diq, Pakistan
-    (5, -97.8, 31.1, 0, 0),      # Fort Hood, Texas
-    (6, -77.0, 38.9, -12, -8),   # Washington, DC — Waltz
-    (7, -77.0, 38.9, 10, 8),     # Washington, DC — Bolton (offset)
-    (8, -121.0, 37.4, 0, 0),     # Santa Clara, California (Nvidia)
-    (10, 28.3, -15.4, 0, 0),     # Lusaka, Zambia
-    (11, 11.0, 35.5, 0, 0),      # Mahdia, Tunisia
-    (12, 43.3, 54.9, 0, 0),      # Sarov, Russia
-    (13, -0.1, 51.5, -10, -8),   # London (MI6)
+    (1, 30.5, 50.5, 0, -10),     # Kyiv — hero 1
+    (2, -97.8, 31.1, 0, 0),      # Fort Hood, Texas — hero 2
+    (3, 62.0, 29.0, 4, -12),     # Reko Diq, Pakistan — hero 3
+    (4, -16.6, 13.4, 0, 0),      # Banjul, The Gambia
+    (5, 51.5, 25.3, -4, -14),    # Doha, Qatar
+    (6, 8.9, 9.9, 0, 0),         # Jos, Plateau State, Nigeria
+    (7, 34.5, 31.5, -8, 0),      # Gaza
+    (8, 46.7, 24.7, -16, 12),    # Riyadh, Saudi Arabia
+    (9, -69.5, 9.0, 0, 0),       # Guanare, Venezuela
+    (11, 54.4, 24.5, 14, 6),     # Abu Dhabi, UAE
+    (12, -0.1, 51.5, -10, -8),   # London (Chelsea)
+    (13, -63.2, -17.8, 0, 0),    # Santa Cruz, Bolivia
 ]
 
 MAP_LEGEND = [
-    "1 Hormuz · 2 Kyiv · 3 Fujian · 4 Reko Diq · 5 Fort Hood · 6–7 Washington",
-    "8 Santa Clara · 10 Lusaka · 11 Mahdia · 12 Sarov · 13 London · 9 SPACE",
+    "1 Kyiv · 2 Fort Hood · 3 Reko Diq · 4 Banjul · 5 Doha · 6 Jos",
+    "7 Gaza · 8 Riyadh · 9 Guanare · 11 Abu Dhabi · 12 London · 13 Santa Cruz",
 ]
 
 
@@ -452,8 +504,8 @@ def paint_kyiv_hero(draw, box):
     12 small candles in daylight (memorial)."""
     x0, y0, x1, y1 = box
     sky_gradient(draw, (x0, y0, x1, y1 - 22), (140, 190, 235), (215, 235, 248))
-    # sun
-    draw.ellipse([x1 - 40, y0 + 8, x1 - 16, y0 + 32], fill=(250, 204, 72))
+    # sun (between the first and middle churches, clear of the badge)
+    draw.ellipse([x0 + 82, y0 + 6, x0 + 106, y0 + 30], fill=(250, 204, 72))
     # golden-domed churches (white walls + gold onion domes + arched windows)
     for cx, cw, ch in ((x0 + 30, 44, 46), (x0 + 120, 54, 58), (x0 + 220, 40, 42)):
         base = y1 - 22
@@ -524,6 +576,98 @@ def paint_fujian_hero(draw, box):
         draw.ellipse([tx2 + 6, y1 - 10, tx2 + 14, y1 - 2], fill=INK)
         draw.ellipse([tx2 + 26, y1 - 10, tx2 + 34, y1 - 2], fill=INK)
         draw.line([(tx2 + 4, y1 - 30), (tx2 + 36, y1 - 30)], fill=WHITE, width=1)
+
+def paint_fort_hood_hero(draw, box):
+    """Bright daytime Fort Hood: pale sky, white courthouse with columns
+    + pediment, US flag on a pole, gold scales of justice. Tasteful: no
+    execution scene, only the courthouse, the flag and the scales."""
+    x0, y0, x1, y1 = box
+    sky_gradient(draw, (x0, y0, x1, y1 - 10), (168, 204, 236), (228, 240, 248))
+    # sun
+    draw.ellipse([x1 - 36, y0 + 8, x1 - 14, y0 + 30], fill=(250, 204, 72))
+    # ground
+    draw.rectangle([x0, y1 - 10, x1, y1], fill=(96, 150, 80))
+    # courthouse (white, centre-left): base + pediment + columns + door
+    bx0, bx1 = x0 + 18, x0 + 190
+    base = y1 - 10
+    draw.rectangle([bx0, base - 44, bx1, base], fill=WHITE,
+                   outline=(200, 200, 200))
+    draw.polygon([(bx0 - 6, base - 44), (bx1 + 6, base - 44),
+                  ((bx0 + bx1) / 2, base - 62)], fill=(225, 225, 228),
+                 outline=(190, 190, 190))
+    draw.ellipse([((bx0 + bx1) / 2) - 7, base - 60,
+                  ((bx0 + bx1) / 2) + 7, base - 46], fill=(172, 140, 53))
+    for i in range(5):
+        colx = bx0 + 12 + i * 30
+        draw.rectangle([colx, base - 42, colx + 9, base], fill=(215, 215, 220))
+    draw.rectangle([((bx0 + bx1) / 2) - 11, base - 26,
+                    ((bx0 + bx1) / 2) + 11, base], fill=(40, 70, 110))
+    # US flag on a pole (right)
+    fx = x1 - 58
+    draw.line([(fx, y1 - 10), (fx, y0 + 12)], fill=NAVY, width=2)
+    draw.rectangle([fx + 2, y0 + 12, fx + 48, y0 + 32], fill=WHITE,
+                   outline=(180, 180, 180))
+    for i in range(3):
+        draw.rectangle([fx + 2, y0 + 12 + i * 7, fx + 48, y0 + 15 + i * 7],
+                       fill=CRIMSON)
+    draw.rectangle([fx + 2, y0 + 12, fx + 20, y0 + 22], fill=NAVY)
+    # scales of justice (gold, between courthouse and flag)
+    sx = x0 + 216
+    sy = base - 6
+    draw.line([(sx, sy - 40), (sx, sy)], fill=(172, 140, 53), width=2)
+    draw.line([(sx - 20, sy - 40), (sx + 20, sy - 40)], fill=(172, 140, 53),
+              width=2)
+    draw.ellipse([sx - 3, sy - 46, sx + 3, sy - 40], fill=(172, 140, 53))
+    for dx in (-20, 20):
+        draw.line([(sx + dx, sy - 40), (sx + dx - 8, sy - 24)],
+                  fill=(172, 140, 53), width=1)
+        draw.line([(sx + dx, sy - 40), (sx + dx + 8, sy - 24)],
+                  fill=(172, 140, 53), width=1)
+        draw.pieslice([sx + dx - 9, sy - 26, sx + dx + 9, sy - 14], 0, 180,
+                      fill=(200, 160, 60))
+    draw.rectangle([sx - 12, sy - 2, sx + 12, sy + 2], fill=(172, 140, 53))
+
+
+def paint_reko_hero(draw, box):
+    """Bright daytime Reko Diq: desert mountains, a mine headframe tower,
+    conveyor line, mine entrance and haul trucks. Flat, bright, no people."""
+    x0, y0, x1, y1 = box
+    sky_gradient(draw, (x0, y0, x1, y1 - 14), (198, 222, 238), (240, 242, 244))
+    # sun (left sky, clear of the badge and the headframe)
+    draw.ellipse([x0 + 88, y0 + 6, x0 + 112, y0 + 30], fill=(250, 204, 72))
+    # mountains (two ranges)
+    draw.polygon([(x0, y1 - 14), (x0 + 70, y0 + 22), (x0 + 150, y1 - 14)],
+                 fill=(168, 138, 104))
+    draw.polygon([(x0 + 110, y1 - 14), (x0 + 210, y0 + 10), (x1, y1 - 14)],
+                 fill=(146, 116, 86))
+    # snow caps
+    draw.polygon([(x0 + 62, y0 + 30), (x0 + 70, y0 + 22), (x0 + 78, y0 + 30)],
+                 fill=WHITE)
+    draw.polygon([(x0 + 202, y0 + 18), (x0 + 210, y0 + 10),
+                  (x0 + 218, y0 + 18)], fill=WHITE)
+    # ground (sandy)
+    draw.rectangle([x0, y1 - 14, x1, y1], fill=(214, 186, 138))
+    # headframe tower (dark A-frame, centre-right)
+    hx = x0 + 218
+    draw.polygon([(hx, y1 - 14), (hx + 14, y0 + 18), (hx + 28, y1 - 14)],
+                 fill=(70, 60, 50))
+    draw.rectangle([hx + 8, y0 + 14, hx + 20, y0 + 26], fill=(90, 78, 64))
+    draw.line([(hx + 14, y0 + 26), (hx + 14, y1 - 14)], fill=(50, 42, 36),
+              width=2)
+    # conveyor line from tower to the left
+    draw.line([(hx, y0 + 34), (x0 + 96, y1 - 30)], fill=(90, 78, 64), width=3)
+    # mine entrance (dark arch, left)
+    mx = x0 + 56
+    draw.rectangle([mx, y1 - 34, mx + 44, y1 - 14], fill=(60, 50, 44))
+    draw.pieslice([mx, y1 - 44, mx + 44, y1 - 22], 180, 360, fill=(60, 50, 44))
+    # haul trucks (orange, foreground)
+    for tx2 in (x0 + 130, x0 + 250):
+        draw.rectangle([tx2, y1 - 12, tx2 + 44, y1 - 2], fill=(200, 140, 40))
+        draw.rectangle([tx2 + 30, y1 - 20, tx2 + 44, y1 - 12],
+                       fill=(200, 140, 40))
+        draw.ellipse([tx2 + 6, y1 - 4, tx2 + 14, y1 + 2], fill=INK)
+        draw.ellipse([tx2 + 30, y1 - 4, tx2 + 38, y1 + 2], fill=INK)
+
 
 # --- small-panel painters (flat, bright; box ~196x48) ------------------------
 def paint_reko_diq(draw, box):
@@ -723,6 +867,265 @@ def paint_mi6(draw, box):
     draw.line([(x1 - 30, y0 + 10), (x1 - 18, y0 + 20)], fill=CRIMSON, width=1)
     draw.line([(x1 - 18, y0 + 20), (x1 - 34, y0 + 28)], fill=CRIMSON, width=1)
 
+def paint_gambia(draw, box):
+    """Gambia: pale sky, a small polling station with a striped awning,
+    three coloured marble drums (green / red / blue), voters in front.
+    No painted text."""
+    x0, y0, x1, y1 = box
+    sky_gradient(draw, (x0, y0, x1, y1 - 8), (190, 216, 238), (238, 244, 248))
+    draw.ellipse([x1 - 22, y0 + 4, x1 - 8, y0 + 18], fill=(250, 204, 72))
+    draw.rectangle([x0, y1 - 8, x1, y1], fill=(150, 170, 120))
+    # polling station (white hut, left)
+    hx0, hx1 = x0 + 8, x0 + 78
+    base = y1 - 8
+    draw.rectangle([hx0, base - 26, hx1, base], fill=WHITE,
+                   outline=(190, 190, 190))
+    draw.polygon([(hx0 - 4, base - 26), (hx1 + 4, base - 26),
+                  ((hx0 + hx1) / 2, base - 36)], fill=(60, 130, 80))
+    # striped awning over the door
+    for i, c in enumerate([(0, 150, 60), (200, 40, 40), (30, 90, 180)]):
+        draw.rectangle([hx0 + 6 + i * 18, base - 16, hx0 + 24 + i * 18,
+                        base - 8], fill=c)
+    draw.rectangle([hx0 + 30, base - 14, hx0 + 42, base], fill=(60, 60, 60))
+    # three marble drums (green / red / blue) with pipes
+    for i, c in enumerate([(0, 150, 60), (200, 40, 40), (30, 90, 180)]):
+        dx = x0 + 92 + i * 30
+        draw.line([(dx + 7, base - 26), (dx + 7, base - 20)], fill=INK, width=2)
+        draw.ellipse([dx, base - 20, dx + 14, base - 6], fill=c)
+        draw.ellipse([dx + 3, base - 20, dx + 11, base - 14], fill=(255, 255, 255))
+    # two voters (simple figures)
+    for vx, c in ((x0 + 150, (40, 90, 150)), (x0 + 172, (180, 60, 60))):
+        draw.ellipse([vx, base - 30, vx + 8, base - 22], fill=(180, 140, 100))
+        draw.rectangle([vx - 1, base - 22, vx + 9, base - 6], fill=c)
+
+
+def paint_doha(draw, box):
+    """Doha Forum: pale sky, Doha skyline (towers + one pyramid-shaped
+    hotel), a row of small flags, sea at the bottom."""
+    x0, y0, x1, y1 = box
+    sky_gradient(draw, (x0, y0, x1, y1 - 6), (186, 212, 236), (238, 244, 248))
+    draw.ellipse([x1 - 24, y0 + 4, x1 - 10, y0 + 18], fill=(250, 204, 72))
+    # sea
+    draw.rectangle([x0, y1 - 6, x1, y1], fill=(120, 170, 200))
+    base = y1 - 6
+    # towers (left to right)
+    towers = [(x0 + 6, 30, 14), (x0 + 26, 22, 12), (x0 + 44, 34, 14),
+              (x0 + 62, 18, 12), (x0 + 80, 28, 12)]
+    for tx, th, tw in towers:
+        draw.rectangle([tx, base - th, tx + tw, base], fill=(120, 140, 165))
+        draw.line([(tx + 2, base - th + 4), (tx + tw - 2, base - th + 4)],
+                  fill=(200, 220, 240), width=1)
+        draw.line([(tx + 2, base - th + 10), (tx + tw - 2, base - th + 10)],
+                  fill=(200, 220, 240), width=1)
+    # pyramid hotel (Sheraton-like, centre-right)
+    draw.polygon([(x0 + 104, base), (x0 + 128, base - 30), (x0 + 152, base)],
+                 fill=(150, 160, 180))
+    draw.polygon([(x0 + 118, base - 18), (x0 + 128, base - 30),
+                  (x0 + 138, base - 18)], fill=(220, 225, 235))
+    # flags (right)
+    for i, c in enumerate([(160, 40, 60), (0, 150, 60), (30, 90, 180),
+                           (200, 160, 40)]):
+        fx = x0 + 160 + i * 8
+        draw.line([(fx, base), (fx, base - 20)], fill=INK, width=1)
+        draw.rectangle([fx + 1, base - 20, fx + 7, base - 14], fill=c)
+
+
+def paint_nigeria(draw, box):
+    """Plateau villages: pale sky, three thatched huts, grey smoke columns
+    rising. Tasteful: smoke only, no flames, no people."""
+    x0, y0, x1, y1 = box
+    sky_gradient(draw, (x0, y0, x1, y1 - 8), (200, 214, 228), (240, 240, 238))
+    draw.ellipse([x1 - 24, y0 + 4, x1 - 10, y0 + 18], fill=(250, 204, 72))
+    draw.rectangle([x0, y1 - 8, x1, y1], fill=(170, 150, 100))
+    base = y1 - 8
+    # smoke columns (grey puffs) behind the huts
+    for sx, sy, r in ((x0 + 40, base - 34, 7), (x0 + 46, base - 40, 5),
+                      (x0 + 130, base - 36, 7), (x0 + 136, base - 42, 5),
+                      (x0 + 88, base - 30, 5)):
+        draw.ellipse([sx - r, sy - r, sx + r, sy + r], fill=(150, 150, 150))
+    # huts (round walls + thatch cones)
+    for hx in (x0 + 22, x0 + 78, x0 + 132):
+        draw.rectangle([hx, base - 16, hx + 34, base], fill=(190, 150, 100))
+        draw.polygon([(hx - 4, base - 16), (hx + 17, base - 30),
+                      (hx + 38, base - 16)], fill=(150, 110, 60))
+        draw.rectangle([hx + 13, base - 10, hx + 21, base], fill=(60, 45, 30))
+
+
+def paint_gaza(draw, box):
+    """Gaza storm: grey-blue sky, diagonal rain, a row of white tents
+    standing in blue puddles."""
+    x0, y0, x1, y1 = box
+    sky_gradient(draw, (x0, y0, x1, y1 - 10), (150, 170, 190), (200, 210, 220))
+    # rain lines
+    for i in range(14):
+        rx = x0 + 8 + i * 14
+        draw.line([(rx, y0 + 4), (rx - 4, y0 + 16)], fill=(120, 140, 160),
+                  width=1)
+    # ground + puddles
+    draw.rectangle([x0, y1 - 10, x1, y1], fill=(140, 130, 110))
+    for px in (x0 + 20, x0 + 80, x0 + 140):
+        draw.ellipse([px, y1 - 8, px + 44, y1 - 2], fill=(120, 160, 200))
+    base = y1 - 10
+    # tents (white triangles with a small door)
+    for tx in (x0 + 12, x0 + 70, x0 + 128):
+        draw.polygon([(tx, base), (tx + 20, base - 26), (tx + 40, base)],
+                     fill=WHITE, outline=(180, 180, 180))
+        draw.polygon([(tx + 15, base), (tx + 20, base - 12),
+                      (tx + 25, base)], fill=(120, 120, 120))
+
+
+def paint_houthi(draw, box):
+    """Riyadh interception: pale sky, a city skyline, a missile with a
+    smoke trail arcing in, and an orange interception burst."""
+    x0, y0, x1, y1 = box
+    sky_gradient(draw, (x0, y0, x1, y1 - 8), (190, 214, 236), (238, 242, 246))
+    draw.rectangle([x0, y1 - 8, x1, y1], fill=(150, 150, 150))
+    base = y1 - 8
+    # skyline (tall tower = Kingdom Centre style, centre-left)
+    draw.rectangle([x0 + 10, base - 26, x0 + 24, base], fill=(140, 155, 175))
+    draw.polygon([(x0 + 10, base - 26), (x0 + 17, base - 32),
+                  (x0 + 24, base - 26)], fill=(140, 155, 175))
+    draw.rectangle([x0 + 30, base - 16, x0 + 44, base], fill=(160, 170, 185))
+    draw.rectangle([x0 + 150, base - 20, x0 + 166, base], fill=(150, 160, 178))
+    draw.rectangle([x0 + 170, base - 12, x0 + 188, base], fill=(165, 172, 185))
+    # missile (small rocket) with smoke trail arcing from the top-left
+    draw.line([(x0 + 60, y0 + 4), (x0 + 92, y0 + 14)], fill=(180, 180, 180),
+              width=3)
+    draw.polygon([(x0 + 92, y0 + 10), (x0 + 100, y0 + 15), (x0 + 92, y0 + 20)],
+                 fill=(80, 80, 80))
+    # interception burst (orange starburst, top-right)
+    bx, by = x0 + 140, y0 + 12
+    for dx, dy in ((-10, 0), (10, 0), (0, -8), (0, 8), (-7, -7), (7, -7),
+                   (-7, 7), (7, 7)):
+        draw.line([(bx, by), (bx + dx, by + dy)], fill=(220, 120, 30), width=2)
+    draw.ellipse([bx - 4, by - 4, bx + 4, by + 4], fill=(250, 200, 60))
+
+
+def paint_machado(draw, box):
+    """Guanare: pale sky, a mountain road with a convoy of three cars,
+    a white basilica with a dome, small crowd dots along the road."""
+    x0, y0, x1, y1 = box
+    sky_gradient(draw, (x0, y0, x1, y1 - 12), (190, 214, 236), (240, 242, 246))
+    draw.ellipse([x1 - 24, y0 + 4, x1 - 10, y0 + 18], fill=(250, 204, 72))
+    # mountains
+    draw.polygon([(x0, y1 - 12), (x0 + 40, y0 + 16), (x0 + 90, y1 - 12)],
+                 fill=(150, 160, 130))
+    # basilica (white church with dome, right)
+    bx0 = x0 + 140
+    base = y1 - 12
+    draw.rectangle([bx0, base - 22, bx0 + 40, base], fill=WHITE,
+                   outline=(190, 190, 190))
+    draw.ellipse([bx0 + 8, base - 34, bx0 + 32, base - 16], fill=(200, 210, 220))
+    draw.line([(bx0 + 20, base - 40), (bx0 + 20, base - 34)], fill=INK, width=1)
+    # road (grey band)
+    draw.rectangle([x0, base - 6, x1, y1], fill=(120, 120, 120))
+    draw.line([(x0, base - 1), (x1, base - 1)], fill=WHITE, width=1)
+    # convoy (three cars)
+    for cx, c in ((x0 + 16, (240, 240, 240)), (x0 + 52, (60, 60, 60)),
+                  (x0 + 88, (240, 240, 240))):
+        draw.rectangle([cx, base - 12, cx + 26, base - 5], fill=c)
+        draw.rectangle([cx + 6, base - 17, cx + 20, base - 12], fill=c)
+        draw.ellipse([cx + 4, base - 6, cx + 10, base - 1], fill=INK)
+        draw.ellipse([cx + 16, base - 6, cx + 22, base - 1], fill=INK)
+    # crowd dots along the road
+    for dx in range(0, 3):
+        draw.ellipse([x0 + 122 + dx * 6, base - 16, x0 + 126 + dx * 6,
+                      base - 12], fill=(40, 60, 120))
+
+
+def paint_hadjar(draw, box):
+    """Abu Dhabi qualifying at dusk: dark blue evening sky, floodlight
+    poles with light cones, a red F1 car on a dark track."""
+    x0, y0, x1, y1 = box
+    sky_gradient(draw, (x0, y0, x1, y1 - 12), (30, 45, 80), (70, 95, 140))
+    # stars
+    for sx, sy in ((x0 + 20, y0 + 6), (x0 + 60, y0 + 10), (x0 + 120, y0 + 5),
+                   (x0 + 170, y0 + 9)):
+        draw.ellipse([sx, sy, sx + 2, sy + 2], fill=WHITE)
+    # floodlight poles with cones
+    for fx in (x0 + 30, x0 + 160):
+        draw.line([(fx, y1 - 12), (fx, y0 + 10)], fill=(200, 200, 200), width=2)
+        draw.polygon([(fx - 8, y0 + 8), (fx + 8, y0 + 8), (fx + 22, y1 - 12),
+                      (fx - 22, y1 - 12)], fill=(200, 210, 230))
+    # track
+    draw.rectangle([x0, y1 - 12, x1, y1], fill=(50, 50, 60))
+    draw.line([(x0, y1 - 6), (x1, y1 - 6)], fill=WHITE, width=1)
+    # red F1 car (low, sleek: body + rear wing + wheels)
+    cx = x0 + 70
+    draw.rectangle([cx, y1 - 11, cx + 56, y1 - 5], fill=(200, 30, 30))
+    draw.polygon([(cx + 40, y1 - 11), (cx + 56, y1 - 11), (cx + 52, y1 - 6)],
+                 fill=(220, 60, 60))
+    draw.rectangle([cx + 52, y1 - 13, cx + 56, y1 - 5], fill=(160, 20, 20))
+    draw.ellipse([cx + 8, y1 - 5, cx + 16, y1 + 1], fill=INK)
+    draw.ellipse([cx + 36, y1 - 5, cx + 44, y1 + 1], fill=INK)
+
+
+def paint_chelsea(draw, box):
+    """Stamford Bridge: green pitch, white lines, a goal with a net,
+    a ball, one blue and one red figure."""
+    x0, y0, x1, y1 = box
+    draw.rectangle([x0, y0, x1, y1], fill=(40, 130, 60))
+    # mowing stripes
+    for i in range(6):
+        if i % 2 == 0:
+            draw.rectangle([x0 + i * 33, y0, x0 + (i + 1) * 33, y1],
+                           fill=(50, 145, 70))
+    # touchline + centre line
+    draw.rectangle([x0 + 4, y0 + 4, x1 - 4, y1 - 4], outline=WHITE, width=1)
+    draw.line([(x0 + (x1 - x0) // 2, y0 + 4), (x0 + (x1 - x0) // 2, y1 - 4)],
+              fill=WHITE, width=1)
+    # goal (white posts + net, right)
+    gx = x1 - 34
+    draw.rectangle([gx, y0 + 12, gx + 26, y0 + 34], outline=WHITE, width=2)
+    for i in range(1, 4):
+        draw.line([(gx + i * 6, y0 + 12), (gx + i * 6, y0 + 34)],
+                  fill=(220, 220, 220), width=1)
+    # ball (white, mid-pitch)
+    bx, by = x0 + 90, y1 - 16
+    draw.ellipse([bx - 4, by - 4, bx + 4, by + 4], fill=WHITE)
+    # two figures (blue attacker, red defender)
+    for fx, c in ((x0 + 60, (0, 60, 180)), (x0 + 110, (200, 40, 40))):
+        draw.ellipse([fx, y1 - 32, fx + 8, y1 - 24], fill=(180, 140, 100))
+        draw.rectangle([fx - 1, y1 - 24, fx + 9, y1 - 10], fill=c)
+        draw.line([(fx + 2, y1 - 10), (fx, y1 - 2)], fill=INK, width=2)
+        draw.line([(fx + 6, y1 - 10), (fx + 8, y1 - 2)], fill=INK, width=2)
+
+
+def paint_bolivia(draw, box):
+    """Santa Cruz roadblock: pale sky, Andes with snow caps, a mountain
+    road with a red-white barrier, cones and a stopped bus."""
+    x0, y0, x1, y1 = box
+    sky_gradient(draw, (x0, y0, x1, y1 - 12), (190, 214, 236), (240, 242, 246))
+    draw.ellipse([x1 - 24, y0 + 4, x1 - 10, y0 + 18], fill=(250, 204, 72))
+    # Andes (two ranges, snow caps)
+    draw.polygon([(x0, y1 - 12), (x0 + 50, y0 + 10), (x0 + 110, y1 - 12)],
+                 fill=(140, 130, 120))
+    draw.polygon([(x0 + 42, y0 + 18), (x0 + 50, y0 + 10), (x0 + 58, y0 + 18)],
+                 fill=WHITE)
+    draw.polygon([(x0 + 80, y1 - 12), (x0 + 140, y0 + 16), (x1, y1 - 12)],
+                 fill=(120, 112, 104))
+    # road
+    draw.rectangle([x0, y1 - 12, x1, y1], fill=(120, 120, 120))
+    # bus (stopped, left)
+    bx = x0 + 12
+    draw.rectangle([bx, y1 - 22, bx + 44, y1 - 12], fill=(220, 180, 40))
+    for i in range(3):
+        draw.rectangle([bx + 5 + i * 13, y1 - 20, bx + 14 + i * 13, y1 - 15],
+                       fill=(200, 230, 240))
+    draw.ellipse([bx + 6, y1 - 13, bx + 12, y1 - 8], fill=INK)
+    draw.ellipse([bx + 32, y1 - 13, bx + 38, y1 - 8], fill=INK)
+    # red-white barrier (centre-right) + cones
+    rx = x0 + 120
+    draw.line([(rx, y1 - 12), (rx, y1 - 26)], fill=INK, width=2)
+    draw.line([(rx + 44, y1 - 12), (rx + 44, y1 - 26)], fill=INK, width=2)
+    draw.rectangle([rx, y1 - 26, rx + 44, y1 - 20], fill=(200, 40, 40))
+    draw.rectangle([rx + 11, y1 - 26, rx + 22, y1 - 20], fill=WHITE)
+    draw.rectangle([rx + 33, y1 - 26, rx + 44, y1 - 20], fill=WHITE)
+    for cx in (x0 + 104, x0 + 172):
+        draw.polygon([(cx, y1 - 12), (cx + 4, y1 - 20), (cx + 8, y1 - 12)],
+                     fill=(220, 120, 30))
+
+
 def draw_labeled_lines(draw, x, y, prefix, rest, face, width, leading,
                        prefix_fill, rest_fill):
     """Wrap `rest` so line 0 fits after the bold prefix; draw both."""
@@ -760,19 +1163,27 @@ def build_topbar(draw):
     draw.rectangle([0, 0, PAGE_W, 22], fill=NAVY)
     draw.text((MARGIN, 4), "THE WORLD IN ONE DAY", font=sans_b(12),
               fill=LIGHT_GOLD)
-    right = "37 STORIES · 6 CONTINENTS · ALL DATED 5 DEC · TIMES UTC"
+    right = "35 STORIES · 6 CONTINENTS · 13 PICTURED · ALL DATED 5 DEC · TIMES UTC"
     face = sans(9)
     draw.text((PAGE_W - MARGIN - text_width(face, right), 5), right,
               font=face, fill=WHITE)
 
 
 def build_masthead(draw):
-    draw.text((MARGIN, 26), "Saturday 5 December 2026", font=serif_b(36),
-              fill=NAVY)
+    # Navy masthead band (beats the cream masthead at 300px: the white /
+    # gold date on navy is the strongest element on the page, as in the
+    # dev rank-1 entry). The band merges with the navy top bar above it.
+    draw.rectangle([0, 22, PAGE_W, 82], fill=NAVY)
+    face = serif_b(36)
+    x = MARGIN
+    for text, fill in (("Saturday ", WHITE), ("5 December", LIGHT_GOLD),
+                       (" 2026", WHITE)):
+        draw.text((x, 26), text, font=face, fill=fill)
+        x += text_width(face, text)
     draw.text((MARGIN, 66),
-              "F-16 down in the Gulf · Kyiv hit again · tunnel fire kills 26 · "
-              "30 hostages at Reko Diq · Nvidia misses its filing",
-              font=serif_i(13), fill=CRIMSON)
+              "Russian strikes kill 12+ · US executes Fort Hood gunman · "
+              "Reko Diq siege ends · Gambia votes · Tianwen-2 samples asteroid",
+              font=serif_i(13), fill=WHITE)
 
 
 def build_numbers_strip(draw):
@@ -783,12 +1194,12 @@ def build_numbers_strip(draw):
     draw.text((14, y0 + 8), "SATURDAY", font=sans_b(10), fill=CRIMSON)
     draw.text((14, y0 + 20), "IN NUMBERS", font=sans_b(10), fill=CRIMSON)
     cells = [
-        ("26", "dead, Fujian tunnel fire", NAVY, "3"),
-        ("12", "killed across Ukraine", NAVY, "2"),
-        ("30", "hostages, Reko Diq mine", NAVY, "4"),
-        ("−6,000", "US jobs in November", NAVY, "14"),
-        ("−2.4%", "Nasdaq, AI selloff", CRIMSON, "8"),
-        ("15", "ships hit in Hormuz, 2 weeks", NAVY, "1"),
+        ("12+", "killed in Ukraine strikes", NAVY, "1"),
+        ("8", "hostages dead, Reko Diq", NAVY, "3"),
+        ("65 yrs", "since last US military execution", NAVY, "2"),
+        ("1.15M", "registered Gambia voters", NAVY, "4"),
+        ("123", "Russian drones launched", NAVY, "1"),
+        ("6,750", "delegates at 24th Doha Forum", NAVY, "5"),
     ]
     cell_w = (CONTENT_W - 92) / 6.0
     for i, (number, label, colour, ref) in enumerate(cells):
@@ -807,12 +1218,12 @@ def build_numbers_strip(draw):
 def build_timeline_strip(draw):
     y0, y1 = 132, 154
     draw.rectangle([0, y0, PAGE_W, y1], fill=NAVY)
-    items = [("02:00", "Waltz named press secretary"),
-             ("05:28", "Kyiv barrage, 2 dead, 17 hurt"),
-             ("07:52", "IRGC seizes US drone boat"),
-             ("11:46", "Fires aboard 5 Hormuz tankers"),
-             ("12:04", "Houthi strike on Saudi port"),
-             ("15:37", "Hasan execution confirmed")]
+    items = [("00:29", "Houthi missile downed"),
+             ("03:59", "Tianwen-2 samples asteroid"),
+             ("05:28", "Kyiv barrage, 2 dead"),
+             ("08:00", "Gambia polls open"),
+             ("14:00", "Hadjar on pole"),
+             ("19:17", "Hasan executed")]
     x = MARGIN + 4
     label_face = sans_b(8)
     draw.text((x, y0 + 7), "SATURDAY IN UTC", font=label_face,
@@ -831,33 +1242,33 @@ def build_timeline_strip(draw):
 
 # --- heroes (stories 1-3) ----------------------------------------------------
 HEROES = [
-    {"num": 1, "grade": "CONFIRMED", "kicker": "MIDDLE EAST · WAR",
-     "badge": "PILOT RESCUED",
-     "headline": "US F-16 goes down near the Strait of Hormuz",
-     "facts": ["A US F-16 crashed near the strait; an unmanned boat",
-               "rescued the pilot. Iran says another US jet shot it down."],
-     "why": "The Gulf shipping war is now hitting US forces directly — "
-            "a fifth of the world's oil passes through the strait.",
-     "source": "Sat 5 Dec · CENTCOM · NYT · Middle East Eye",
-     "kind": "hormuz"},
-    {"num": 2, "grade": "CONFIRMED", "kicker": "UKRAINE · WAR",
+    {"num": 1, "grade": "CONFIRMED", "kicker": "UKRAINE · WAR",
      "badge": "12 KILLED",
      "headline": "Russian missiles kill 12 across Ukraine",
-     "facts": ["A 05:28 UTC barrage hit Kyiv (2 dead, 17 hurt) and a",
-               "Dnipro dam; drones hurt 5 at a Christmas gathering."],
-     "why": "Strikes keep hitting cities as peace talks stall — and "
-            "MI6 puts Russian troop deaths past 600,000.",
-     "source": "Sat 5 Dec · Ukrainian officials · Reuters",
+     "facts": ["A 05:28 UTC barrage hit Kyiv (2 dead, 17 hurt) and the",
+               "Kaniv dam; 123 drones and 25 cruise missiles launched."],
+     "why": "Strikes keep hitting cities as peace talks stall — and an "
+            "IAEA truce lets crews repair the ZNPP power line.",
+     "source": "Sat 5 Dec · Reuters · Al Jazeera · IAEA",
      "kind": "kyiv"},
-    {"num": 3, "grade": "CONFIRMED", "kicker": "CHINA · DISASTER",
-     "badge": "26 DEAD",
-     "headline": "Truck fire in a tunnel kills 26 in China",
-     "facts": ["A truck caught fire in a Fujian expressway tunnel on",
-               "Friday evening; state media put the toll at 26."],
-     "why": "China's deadliest road disaster in years — tunnel safety "
-            "is now the question.",
-     "source": "Sat 5 Dec · Chinese state media · Reuters",
-     "kind": "fujian"},
+    {"num": 2, "grade": "OFFICIAL", "kicker": "UNITED STATES · JUSTICE",
+     "badge": "1ST SINCE 1961",
+     "headline": "US executes Fort Hood gunman by firing squad",
+     "facts": ["Ex-Army major Nidal Hasan, who killed 13 in 2009, was",
+               "put to death at 19:17 UTC by a 14-soldier firing squad."],
+     "why": "First US military execution in 65 years — and the first "
+            "by firing squad since 1945.",
+     "source": "Sat 5 Dec · US Army · AP · BBC",
+     "kind": "forthood"},
+    {"num": 3, "grade": "CONFIRMED", "kicker": "PAKISTAN · SECURITY",
+     "badge": "8 HOSTAGES DEAD",
+     "headline": "Reko Diq siege ends: 8 hostages and soldier dead",
+     "facts": ["BLF raiders hit Barrick's copper-gold mine; 8 hostages",
+               "executed, 7 gunmen killed, 1 soldier dead."],
+     "why": "Commandos evacuated 1,000+ workers; Barrick suspends "
+            "operations at a giant untapped deposit.",
+     "source": "Sat 5 Dec · AP · Reuters · Barrick",
+     "kind": "rekohero"},
 ]
 
 HERO_W = 330
@@ -871,12 +1282,12 @@ def build_one_hero(draw, x, y, spec):
                    outline=RULE, width=1)
     kind = spec["kind"]
     ill = (x, y, x + HERO_W, y + 96)
-    if kind == "hormuz":
-        paint_hormuz_hero(draw, ill)
-    elif kind == "kyiv":
+    if kind == "kyiv":
         paint_kyiv_hero(draw, ill)
-    elif kind == "fujian":
-        paint_fujian_hero(draw, ill)
+    elif kind == "forthood":
+        paint_fort_hood_hero(draw, ill)
+    elif kind == "rekohero":
+        paint_reko_hero(draw, ill)
     number_badge(draw, x + 14, y + 14, spec["num"], radius=10)
     data_badge(draw, x + HERO_W - 6, y + 6, spec["badge"])
     draw.text((x + 6, y + 100), spec["kicker"], font=sans_b(10),
@@ -902,76 +1313,76 @@ def build_heroes(draw):
 
 # --- small panels (stories 4-13) ----------------------------------------------
 PANELS = [
-    {"num": 4, "grade": "CONFIRMED", "kicker": "PAKISTAN · WAR",
-     "badge": "30 HOSTAGES",
-     "headline": "30 hostages at Reko Diq mine",
-     "facts": ["Militants seize the mine; 8 killed,",
-               "30 hostages incl. 2 Australians."],
-     "source": "Sat 5 Dec · Reuters · AP",
-     "kind": "reko"},
-    {"num": 5, "grade": "CONFIRMED", "kicker": "UNITED STATES · JUSTICE",
-     "badge": "FIRING SQUAD",
-     "headline": "Hasan executed by firing squad",
-     "facts": ["Fort Hood shooter Nidal Hasan put",
-               "to death; he killed 13 in 2009."],
-     "source": "Sat 5 Dec · AP · Reuters",
-     "kind": "hasan"},
-    {"num": 6, "grade": "CONFIRMED", "kicker": "UNITED STATES · POLITICS",
-     "badge": "FROM 1 JAN",
-     "headline": "Waltz to the press room",
-     "facts": ["Trump names UN envoy Mike Waltz",
-               "press secretary from 1 January."],
-     "source": "Sat 5 Dec · AP · Reuters",
-     "kind": "waltz"},
-    {"num": 7, "grade": "CONFIRMED", "kicker": "UNITED STATES · JUSTICE",
-     "badge": "6 MONTHS",
-     "headline": "Bolton gets 6 months",
-     "facts": ["Ex-security adviser jailed for",
-               "keeping classified material."],
-     "source": "Sat 5 Dec · AP · Reuters",
-     "kind": "bolton"},
-    {"num": 8, "grade": "CONFIRMED", "kicker": "GLOBAL · MARKETS",
-     "badge": "−2.4%",
-     "headline": "Nvidia misses its filing",
-     "facts": ["Nvidia misses its SEC 10-Q;",
-               "Nasdaq −2.4%, S&P −1.5%."],
-     "source": "Sat 5 Dec · Reuters · WSJ",
-     "kind": "nvidia"},
-    {"num": 9, "grade": "CONFIRMED", "kicker": "SCIENCE · SPACE",
+    {"num": 4, "grade": "CONFIRMED", "kicker": "THE GAMBIA · ELECTION",
+     "badge": "1.15M VOTERS",
+     "headline": "Gambia finishes marble vote; count begins",
+     "facts": ["1.15M registered voters, 7 candidates;",
+               "polls open 08:00–17:00 GMT; results Sunday."],
+     "source": "Sat 5 Dec · IEC · AP",
+     "kind": "gambia"},
+    {"num": 5, "grade": "OFFICIAL", "kicker": "QATAR · DIPLOMACY",
+     "badge": "6,750 DELEGATES",
+     "headline": "Doha Forum opens on 'global trust'",
+     "facts": ["24th forum: 6,750 people from 126",
+               "countries; Guterres, Steinmeier attend."],
+     "source": "Sat 5 Dec · QNA · Doha Forum",
+     "kind": "doha"},
+    {"num": 6, "grade": "CONFIRMED", "kicker": "NIGERIA · VIOLENCE",
+     "badge": "30 KILLED",
+     "headline": "At least 30 killed in Plateau villages",
+     "facts": ["Attacks Thu–Fri in Barkin Ladi;",
+               "houses and churches burned."],
+     "source": "Sat 5 Dec · Reuters · The Conclave",
+     "kind": "nigeria"},
+    {"num": 7, "grade": "CONFIRMED", "kicker": "GAZA · STORM",
+     "badge": "12 CAMPS FLOODED",
+     "headline": "Winter storm floods 12 Gaza tent camps",
+     "facts": ["Flooded overnight; 4,000+ affected,",
+               "1.4m live in tents."],
+     "source": "Sat 5 Dec · Al Jazeera · Anadolu",
+     "kind": "gaza"},
+    {"num": 8, "grade": "CONFIRMED", "kicker": "SAUDI ARABIA · YEMEN",
+     "badge": "MISSILE DOWNED",
+     "headline": "Saudis down Houthi missile aimed at Riyadh",
+     "facts": ["Coalition intercepts a missile + drone;",
+               "Houthis hit Farasan port pier."],
+     "source": "Sat 5 Dec · Reuters · Al Jazeera",
+     "kind": "houthi"},
+    {"num": 9, "grade": "CONFIRMED", "kicker": "VENEZUELA · POLITICS",
+     "badge": "NO INJURIES",
+     "headline": "Stones thrown at Machado's convoy",
+     "facts": ["En route to the Coromoto shrine in",
+               "Guanare; the convoy continued."],
+     "source": "Sat 5 Dec · Reuters · AFP",
+     "kind": "machado"},
+    {"num": 10, "grade": "OFFICIAL", "kicker": "CHINA · SPACE",
      "badge": "FIRST SAMPLE",
      "headline": "China touches an asteroid",
      "facts": ["Tianwen-2 samples Kamo'oalewa,",
                "the smallest body ever sampled."],
-     "source": "Sat 5 Dec · Xinhua · Reuters",
+     "source": "Sat 5 Dec · CNSA · SpaceNews",
      "kind": "asteroid"},
-    {"num": 10, "grade": "CONFIRMED", "kicker": "HEALTH · AFRICA",
-     "badge": "$40 / YEAR",
-     "headline": "HIV shot for $40 a year",
-     "facts": ["Lenacapavir reaches Zambia for",
-               "~190,000 people; ~100% effective."],
-     "source": "Sat 5 Dec · Global Fund · Unitaid",
-     "kind": "hiv"},
-    {"num": 11, "grade": "CONFIRMED", "kicker": "AFRICA · MIGRATION",
-     "badge": "23 DEAD",
-     "headline": "23 die off Tunisia",
-     "facts": ["Migrant boat sinks off Tunisia;",
-               "23 dead incl. 4 children."],
-     "source": "Sat 5 Dec · AFP · Reuters",
-     "kind": "tunisia"},
-    {"num": 12, "grade": "CONFIRMED", "kicker": "RUSSIA · NUCLEAR",
-     "badge": "5 KILLED",
-     "headline": "Blast at Sarov nuclear centre",
-     "facts": ["5 killed in an explosion at Russia's",
-               "nuclear weapons centre; no leak."],
-     "source": "Sat 5 Dec · Rosatom · AP",
-     "kind": "sarov"},
-    {"num": 13, "grade": "CONFIRMED", "kicker": "WORLD · AI",
-     "badge": "MI6 WARNS",
-     "headline": "MI6 warns of AI peril",
-     "facts": ["MI6 chief warns of 'potentially",
-               "catastrophic' AI risks; hotline urged."],
-     "source": "Sat 5 Dec · The Guardian · Reuters",
-     "kind": "mi6"},
+    {"num": 11, "grade": "CONFIRMED", "kicker": "UAE · FORMULA 1",
+     "badge": "1:23.956",
+     "headline": "Hadjar takes first F1 pole at Abu Dhabi",
+     "facts": ["Beats Antonelli by 0.117; Russell 3rd;",
+               "the race is Sunday."],
+     "source": "Sat 5 Dec · Formula1.com · Reuters",
+     "kind": "hadjar"},
+    {"num": 12, "grade": "CONFIRMED", "kicker": "ENGLAND · FOOTBALL",
+     "badge": "3–0",
+     "headline": "Chelsea beat 10-man Liverpool 3–0",
+     "facts": ["Caicedo 17', Emegha 82', Estevao 87';",
+               "Barcola sent off on 60'."],
+     "source": "Sat 5 Dec · Reuters · Guardian",
+     "kind": "chelsea"},
+    {"num": 13, "grade": "CONFIRMED", "kicker": "BOLIVIA · UNREST",
+     "badge": "DAY SIX",
+     "headline": "Diesel strike hits day six nationwide",
+     "facts": ["Strike began 30 Nov; union left talks",
+               "4 Dec; roadblocks in Santa Cruz."],
+     "source": "Sat 5 Dec · Reuters · Infobae",
+     "kind": "bolivia"},
 ]
 
 PANEL_W = 196
@@ -985,26 +1396,26 @@ def build_one_panel(draw, x, y, spec):
                    outline=RULE, width=1)
     kind = spec["kind"]
     ill = (x, y, x + PANEL_W, y + 48)
-    if kind == "reko":
-        paint_reko_diq(draw, ill)
-    elif kind == "hasan":
-        paint_hasan(draw, ill)
-    elif kind == "waltz":
-        paint_waltz(draw, ill)
-    elif kind == "bolton":
-        paint_bolton(draw, ill)
-    elif kind == "nvidia":
-        paint_nvidia_line(draw, ill)
+    if kind == "gambia":
+        paint_gambia(draw, ill)
+    elif kind == "doha":
+        paint_doha(draw, ill)
+    elif kind == "nigeria":
+        paint_nigeria(draw, ill)
+    elif kind == "gaza":
+        paint_gaza(draw, ill)
+    elif kind == "houthi":
+        paint_houthi(draw, ill)
+    elif kind == "machado":
+        paint_machado(draw, ill)
     elif kind == "asteroid":
         paint_asteroid(draw, ill)
-    elif kind == "hiv":
-        paint_hiv(draw, ill)
-    elif kind == "tunisia":
-        paint_tunisia(draw, ill)
-    elif kind == "sarov":
-        paint_sarov(draw, ill)
-    elif kind == "mi6":
-        paint_mi6(draw, ill)
+    elif kind == "hadjar":
+        paint_hadjar(draw, ill)
+    elif kind == "chelsea":
+        paint_chelsea(draw, ill)
+    elif kind == "bolivia":
+        paint_bolivia(draw, ill)
     number_badge(draw, x + 10, y + 10, spec["num"], radius=8)
     data_badge(draw, x + PANEL_W - 4, y + 4, spec["badge"])
     draw.text((x + 5, y + 51), spec["kicker"], font=sans_b(8), fill=CRIMSON)
@@ -1026,32 +1437,30 @@ def build_panels(draw):
             build_one_panel(draw, x, y, spec)
 
 
-# --- map + ALSO (stories 14-37) ------------------------------------------------
+# --- map + ALSO (stories 14-35) ------------------------------------------------
 ALSO = [
-    (14, "OFFICIAL", "USA — Jobs −6,000; jobless 4.0% (BLS)"),
-    (15, "CONFIRMED", "USA — TSMC 5th Arizona fab breaks ground (Reuters)"),
-    (16, "CONFIRMED", "USA — Cognition raises $3B+ at $78B (Reuters)"),
-    (17, "CONFIRMED", "CHINA — Alibaba Qwen4: a 1M-token model (Reuters)"),
-    (18, "REPORTED", "USA — Suspected Chinese hackers breach CIA, FBI (FT)"),
-    (19, "CONFIRMED", "FRANCE — Tourist visas for Russians halved (Reuters)"),
-    (20, "CONFIRMED", "GERMANY — AfD seeks its first state premier (Reuters)"),
-    (21, "REPORTED", "BELGIUM — De Wever calls coalition talks (Reuters)"),
-    (22, "CONFIRMED", "NEW ZEALAND — Recount upholds Labour win (Reuters)"),
-    (23, "CONFIRMED", "EUROPE — EU, NATO, Kyiv urge Russia to talk (Reuters)"),
-    (24, "OFFICIAL", "GAZA — WHO: meningitis outbreak 4× larger (WHO)"),
-    (25, "CONFIRMED", "LEBANON — Hezbollah chief announces campaign (Reuters)"),
-    (26, "CONFIRMED", "USA — Trump pardons Billie Holiday (AP)"),
-    (27, "CONFIRMED", "USA — Princeton researcher freed from ICE (SCMP)"),
-    (28, "CONFIRMED", "USA — Chef dies in NYC subway attack (AP)"),
-    (29, "CONFIRMED", "SCIENCE — Astronaut to run a marathon on the ISS (AP)"),
-    (30, "CONFIRMED", "SPORT — Hadjar takes first F1 pole at Abu Dhabi (Reuters)"),
-    (31, "CONFIRMED", "SPORT — Inter recover from 3–0 to draw 4–4 (Reuters)"),
-    (32, "CONFIRMED", "SPORT — Marchand breaks 400m medley WR (Reuters)"),
-    (33, "CONFIRMED", "SPORT — Fan blockade delays Man Utd 95 min (Reuters)"),
-    (34, "CONFIRMED", "SWITZERLAND — WEF offers its chair to Lagarde (Reuters)"),
-    (35, "CONFIRMED", "CUBA — Plane drops leaflets over Havana (Reuters)"),
-    (36, "CONFIRMED", "SCIENCE — MH370 search resumes, 12 years on (Bernama)"),
-    (37, "CONFIRMED", "NIGERIA — Plateau attacks leave 30 dead (Reuters)"),
+    (14, "CLAIM", "IRAN — IRGC claims 5 tankers caught fire in Gulf (IRGC)"),
+    (15, "CONFIRMED", "GLOBAL — Bitcoin crashes to $40,782; $4.3B gone (CoinDesk)"),
+    (16, "CONFIRMED", "USA — Trump names Waltz press secretary (Reuters)"),
+    (17, "OFFICIAL", "INDIA — SpiceJet halts scheduled flights (SpiceJet)"),
+    (18, "CONFIRMED", "INDONESIA — Army flies 3 Hercules to airlift Wamena (Antara)"),
+    (19, "REPORTED", "SOUTH AFRICA — Gales topple lighthouse in KwaZulu-Natal (IOL)"),
+    (20, "CONFIRMED", "GERMANY — Schick hat-trick lifts Leverkusen past Gladbach 3–1 (Reuters)"),
+    (21, "CONFIRMED", "WORLD — MI6 warns of catastrophic AI risks (Guardian)"),
+    (22, "OFFICIAL", "DR CONGO — West: rebels must halt push on Uvira (US State)"),
+    (23, "CONFIRMED", "NEW ZEALAND — Recounts keep Labour seats (Reuters)"),
+    (24, "CONFIRMED", "BRAZIL — Court nears OK of law to cut Bolsonaro term (AJ)"),
+    (25, "CONFIRMED", "UGANDA — Bus crash kills 10 in Kassanda (Uganda Police)"),
+    (26, "CONFIRMED", "USA — SpaceX launches NROL-132; F9 lands (SpaceX)"),
+    (27, "CONFIRMED", "AUSTRALIA — Sydney cools after 40°C heatwave peak (BoM)"),
+    (28, "CONFIRMED", "FRANCE — Tourist visas for Russians halved (Reuters)"),
+    (29, "CONFIRMED", "GERMANY — AfD seeks its first state premier (Reuters)"),
+    (30, "REPORTED", "BELGIUM — De Wever calls coalition talks (Reuters)"),
+    (31, "CONFIRMED", "GREECE — Tax portal goes offline after cyberattack (BBC)"),
+    (32, "CONFIRMED", "ITALY — Meloni pledges €2.5B energy-bill relief (Bloomberg)"),
+    (33, "CONFIRMED", "EUROPE — EU, NATO, Kyiv urge Russia to talk (Reuters)"),
+    (34, "CONFIRMED", "ENGLAND — Man Utd beat Coventry 3–1; Pochettino's first win (IANS)"),
+    (35, "CONFIRMED", "SCIENCE — MH370 search to resume, 12 years on (Bernama)"),
 ]
 
 
@@ -1059,26 +1468,39 @@ def build_map_and_also(draw):
     y0 = 638
     # --- map (left) ---
     mx = MARGIN
-    draw.text((mx, y0 + 2), "WHERE IT HAPPENED · PINS 1–13", font=sans_b(10),
-              fill=NAVY)
-    paint_map(draw, (mx, y0 + 18, mx + 330, y0 + 218))
-    draw.rectangle([mx, y0 + 18, mx + 330, y0 + 218], outline=RULE, width=1)
+    draw.text((mx, y0 + 2), "WHERE IT HAPPENED · PINS 1–13 + ALSO DOTS",
+              font=sans_b(10), fill=NAVY)
+    paint_map(draw, (mx, y0 + 18, mx + 330, y0 + 192))
+    draw.rectangle([mx, y0 + 18, mx + 330, y0 + 192], outline=RULE, width=1)
     legend_face = sans(8)
-    draw.text((mx, y0 + 222), MAP_LEGEND[0], font=legend_face, fill=BODY)
-    draw.text((mx, y0 + 234), MAP_LEGEND[1], font=legend_face, fill=BODY)
-    draw.text((mx, y0 + 248), "9 SPACE — Kamo'oalewa (no ground pin).",
+    draw.text((mx, y0 + 196), MAP_LEGEND[0], font=legend_face, fill=BODY)
+    draw.text((mx, y0 + 207), MAP_LEGEND[1], font=legend_face, fill=BODY)
+    draw.text((mx, y0 + 218), "10 SPACE — Kamo'oalewa (no ground pin).",
               font=legend_face, fill=MUTED)
+    # dots legend: coloured squares + short region labels
+    lx = mx
+    ly = y0 + 229
+    draw.text((lx, ly), "DOTS = ALSO:", font=sans_b(8), fill=BODY)
+    lx += text_width(sans_b(8), "DOTS = ALSO:") + 6
+    for region, label in (("EU", "EU"), ("NA", "N.AM"), ("AS", "ASIA"),
+                          ("AF", "AFR"), ("ME", "M.EAST"), ("SA", "S.AM"),
+                          ("OC", "OCE")):
+        draw.rectangle([lx, ly + 1, lx + 8, ly + 9],
+                       fill=REGION_COLORS[region])
+        lx += 11
+        draw.text((lx, ly), label, font=legend_face, fill=BODY)
+        lx += text_width(legend_face, label) + 8
     # --- ALSO (right) ---
     ax = MARGIN + 340
-    draw.text((ax, y0 + 2), "ALSO ON SATURDAY 5 DECEMBER · 24 MORE",
+    draw.text((ax, y0 + 2), "ALSO ON SATURDAY 5 DECEMBER · 22 MORE",
               font=sans_b(11), fill=NAVY)
     draw.line([(ax, y0 + 17), (PAGE_W - MARGIN, y0 + 17)], fill=NAVY, width=1)
     rows_top = y0 + 22
-    row_h = (928 - rows_top) / 12.0
+    row_h = (890 - rows_top) / 11.0
     col_w = (PAGE_W - MARGIN - ax - 10) / 2.0
     for idx, (number, grade, text) in enumerate(ALSO):
-        col = 0 if idx < 12 else 1
-        row = idx % 12
+        col = 0 if idx < 11 else 1
+        row = idx % 11
         cx = ax + col * (col_w + 10)
         ry = rows_top + row * row_h
         grade_square(draw, cx, ry + 1, grade, size=12, height=10)
@@ -1106,23 +1528,29 @@ def build_map_and_also(draw):
 
 # --- DATE CHECK + footer -------------------------------------------------------
 def build_date_check(draw):
-    y0, y1 = 928, 976
+    y0, y1 = 890, 972
     draw.rectangle([MARGIN, y0, PAGE_W - MARGIN, y1], fill=(255, 248, 240),
                    outline=CRIMSON, width=2)
     draw.text((MARGIN + 6, y0 + 4), "DATE CHECK — NOT 5 DECEMBER, SO LEFT OUT",
               font=sans_b(9), fill=CRIMSON)
     face = sans(9)
     prev_days = (
-        "F-16 went down Friday — rescue + claim reported Saturday · Fujian "
-        "fire broke out Friday evening — toll of 26 confirmed Saturday · "
-        "Sarov blast happened Friday — first reported Saturday · Waltz named "
-        "Friday — reported Saturday · Bolton sentenced Friday — reported "
-        "Saturday · Ethiopia overhaul (3 Dec) · Nvidia hearing (4 Dec) · "
-        "Kyiv mall strike (3 Dec)")
+        "F-16 down (4 Dec) · Fujian fire broke out Fri night (4 Dec) · "
+        "Sarov blast Thu (3 Dec) · Bolton sentenced (4 Dec) · US payrolls "
+        "−6,000 (4 Dec) · WHO meningitis warning (4 Dec) · Holiday pardon "
+        "public (4 Dec) · Havana leaflets (4 Dec) · Ethiopia overhaul "
+        "(3 Dec) · Kyiv mall strike (3 Dec) · Nauru HIV tests (1 Dec) · "
+        "India 850-seat bill (6 Dec) · Sydney heat peaked Fri (4 Dec) · "
+        "TSMC 5th fab breaks ground (4 Dec) · Qwen4 released (4 Dec) · "
+        "Shiveluch eruption began (4 Dec) · St. Louis warehouse fire "
+        "(4 Dec) · Beirut grenade attack (3–4 Dec) · Nvidia 10-Q miss "
+        "(4 Dec) · Tunisia boat sinks (4 Dec) · Princeton freed "
+        "(3 Dec) · HIV shot in Zambia (25 Nov)")
     not_yet = (
-        "Waltz starts 1 Jan 2027 · Tianwen-2 samples return 2027 · Lagarde "
-        "WEF chair starts ~Mar 2027 · Fed meets 9 Dec · Abu Dhabi GP race "
-        "is Sunday (Hadjar pole is Saturday qualifying)")
+        "Waltz starts 1 Jan 2027 · Tianwen-2 samples reach Earth Nov 2027 · "
+        "Lagarde WEF chair starts ~Mar 2027 · Fed meets 9 Dec · Abu Dhabi "
+        "GP race is Sunday (Hadjar pole is Saturday qualifying) · Gambia "
+        "results due Sunday · MH370 search resumes Sunday")
     used = draw_labeled_lines(draw, MARGIN + 6, y0 + 16, "PREVIOUS DAYS: ",
                               prev_days, face, CONTENT_W - 12, 11, CRIMSON,
                               BODY)
@@ -1131,7 +1559,7 @@ def build_date_check(draw):
 
 
 def build_footer(draw):
-    y = 980
+    y = 976
     items = [("OFFICIAL", "the authority's own word/count"),
              ("CONFIRMED", "two or more outlets agree"),
              ("REPORTED", "one outlet"),
