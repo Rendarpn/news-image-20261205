@@ -198,10 +198,11 @@ same Reuters wire). Every green ALSO item below lists 2+ sources.
 35. CUBA — Plane drops leaflets over Havana calling for elections
     (Reuters + AP).
 36. SCIENCE — Search for MH370 resumes, 12 years on (VOICE370 statement,
-    4 Dec + Changing Times; Asia Daily; Bernama / The Star). NOTE: the
-    image tag "(Reuters)" was NOT verified — no Reuters coverage found in
-    search; verified outlets are VOICE370 + Changing Times / Asia Daily /
-    Bernama. Tag change left for the main agent to decide.
+    4 Dec + Changing Times; Asia Daily; Bernama / The Star). FIXED 6 Dec
+    ~10:40 WIB (agen utama): image tag was "(Reuters)" — NOT verified, no
+    Reuters coverage found in two searches; verified outlets are VOICE370 +
+    Bernama / The Star (Bernama reported it 5 Dec). Tag changed to
+    "(Bernama)". Grade CONFIRMED stands (2+ independent outlets).
 37. NIGERIA — Attacks on Plateau villages leave at least 30 dead
     (Reuters + The Conclave, 5 Dec).
 

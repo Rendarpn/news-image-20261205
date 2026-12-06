@@ -1050,7 +1050,7 @@ ALSO = [
     (33, "CONFIRMED", "SPORT — Fan blockade delays Man Utd 95 min (Reuters)"),
     (34, "CONFIRMED", "SWITZERLAND — WEF offers its chair to Lagarde (Reuters)"),
     (35, "CONFIRMED", "CUBA — Plane drops leaflets over Havana (Reuters)"),
-    (36, "CONFIRMED", "SCIENCE — MH370 search resumes, 12 years on (Reuters)"),
+    (36, "CONFIRMED", "SCIENCE — MH370 search resumes, 12 years on (Bernama)"),
     (37, "CONFIRMED", "NIGERIA — Plateau attacks leave 30 dead (Reuters)"),
 ]
 
